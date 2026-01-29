@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Protocolo - Fluxo de Documentação</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .sidebar-blue {
+            background-color: #336699;
+        }
+        .text-blue-primary {
+            color: #336699;
+        }
+        .bg-blue-primary {
+            background-color: #336699;
+        }
+        .bg-blue-light {
+            background-color: #e6f0ff;
+        }
+        .bg-blue-gradient {
+            background: linear-gradient(to bottom, #336699, #4a8ccc);
+        }
+        .timeline-item.active > div:first-child {
+            background-color: #336699;
+            color: white;
+        }
+        .timeline-item > div:first-child {
+            width: 45px;
+            height: 45px;
+            font-size: 0.8rem;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .sub-option {
+            margin-left: 40px;
+            border-left: 2px solid #336699;
+            padding-left: 15px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .text-xs-sm {
+            font-size: 0.7rem;
+        }
+        .timeline-step-text {
+            font-size: 0.75rem;
+            line-height: 1.1;
+        }
+        .timeline-step-detail {
+            font-size: 0.65rem;
+        }
+        .timeline-connector {
+            height: 1px;
+            background-color: #cbd5e0;
+        }
+        .protocolo-badge {
+            @apply text-xs font-medium px-2 py-1 rounded;
+        }
+    </style>
+</head>
+<body class="bg-white text-black">
+    <div class="flex h-screen">
+        <!-- Barra Lateral -->
+        <div class="sidebar-blue w-64 flex flex-col text-white">
+            <!-- Logo -->
+            <div class="p-6 text-center border-b border-blue-800">
+                <h1 class="text-2xl font-bold"><i class="fas fa-file-contract mr-2"></i>ProtoFlow</h1>
+                <p class="text-sm text-blue-200 mt-1">Sistema de Fluxo de Documentação</p>
+            </div>
+            
+            <!-- Menu -->
+            <nav class="flex-1 p-4">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#" id="menu-inicio" class="menu-item flex items-center p-3 rounded-lg bg-blue-800">
+                            <i class="fas fa-home mr-3"></i>
+                            <span>Página Inicial</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="menu-processos" class="menu-item flex items-center p-3 rounded-lg hover:bg-blue-800">
+                            <i class="fas fa-folder-open mr-3"></i>
+                            <span>Processos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="menu-tramitacoes" class="menu-item flex items-center p-3 rounded-lg hover:bg-blue-800">
+                            <i class="fas fa-exchange-alt mr-3"></i>
+                            <span>Tramitações</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" id="menu-relatorios" class="menu-item flex items-center p-3 rounded-lg hover:bg-blue-800">
+                            <i class="fas fa-chart-bar mr-3"></i>
+                            <span>Relatórios</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Usuário -->
+            <div class="p-4 border-t border-blue-800">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="ml-3">
+                        <p class="font-medium">Usuário Admin</p>
+                        <p class="text-sm text-blue-200">Administrador</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Área Principal -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white border-b p-4 flex justify-between items-center">
+                <h2 id="titulo-pagina" class="text-2xl font-bold text-blue-primary">Página Inicial</h2>
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <i class="fas fa-bell text-gray-600 text-xl"></i>
+                        <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">3</span>
+                    </div>
+                    <div class="text-gray-700">
+                        <span id="data-atual" class="font-medium"></span>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Conteúdo -->
+            <main class="flex-1 overflow-auto p-6 bg-gray-50">
+                <!-- Página Inicial -->
+                <div id="pagina-inicio" class="conteudo-pagina">
+                    <!-- Cards de Protocolos -->
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-blue-primary mb-4">Resumo de Protocolos</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-blue-500">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-gray-500">Em Trâmite</p>
+                                        <p class="text-3xl font-bold mt-2">42</p>
+                                    </div>
+                                    <div class="text-blue-500 text-2xl">
+                                        <i class="fas fa-hourglass-half"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-sm text-gray-600">
+                                    <i class="fas fa-arrow-up text-green-500 mr-1"></i>
+                                    <span>5% em relação ao mês anterior</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-yellow-500">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-gray-500">Pendentes</p>
+                                        <p class="text-3xl font-bold mt-2">18</p>
+                                    </div>
+                                    <div class="text-yellow-500 text-2xl">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-sm text-gray-600">
+                                    <i class="fas fa-arrow-down text-red-500 mr-1"></i>
+                                    <span>10% em relação ao mês anterior</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-green-500">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-gray-500">No Prazo</p>
+                                        <p class="text-3xl font-bold mt-2">35</p>
+                                    </div>
+                                    <div class="text-green-500 text-2xl">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-sm text-gray-600">
+                                    <i class="fas fa-arrow-up text-green-500 mr-1"></i>
+                                    <span>12% em relação ao mês anterior</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-gray-500">
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="text-gray-500">Concluídos</p>
+                                        <p class="text-3xl font-bold mt-2">127</p>
+                                    </div>
+                                    <div class="text-gray-500 text-2xl">
+                                        <i class="fas fa-archive"></i>
+                                    </div>
+                                </div>
+                                <div class="mt-4 text-sm text-gray-600">
+                                    <i class="fas fa-arrow-up text-green-500 mr-1"></i>
+                                    <span>8% em relação ao mês anterior</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Gráfico -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-xl font-bold text-blue-primary mb-4">Fluxos Enviados na Semana por Tipo</h3>
+                        <div class="h-80">
+                            <canvas id="grafico-fluxos"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Página Processos -->
+                <div id="pagina-processos" class="conteudo-pagina hidden">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-blue-primary mb-4">Novo Processo de Protocolo</h3>
+                        <p class="text-gray-600 mb-6">Selecione o tipo de processo para iniciar o protocolo.</p>
+                        
+                        <!-- Seleção de Processo -->
+                        <div class="mb-8">
+                            <label class="block text-gray-700 font-medium mb-2">Tipo de Processo:</label>
+                            <select id="selecao-processo" class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">Selecione um processo</option>
+                                <option value="pagamentos-financeiros">Processo de Pagamentos Financeiros</option>
+                                <option value="contratos-licitacoes">Processo de Licitações e Contrato</option>
+                                <option value="comunicacao-interna">Comunicação Interna</option>
+                                <option value="comunicacao-externa">Comunicação Externa</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Formulário para Pagamentos Financeiros -->
+                        <div id="form-pagamentos-financeiros" class="processo-form hidden">
+                            <div class="bg-blue-light p-4 rounded-lg mb-4">
+                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-money-check-alt mr-2"></i>Processo de Pagamentos Financeiros</h4>
+                                <p class="text-gray-700">Selecione o tipo de pagamento financeiro.</p>
+                            </div>
+                            
+                            <!-- Seleção de Tipo de Pagamento Financeiro -->
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-3">Tipo de Pagamento:</label>
+                                
+                                <!-- Opção Diárias -->
+                                <div class="mb-4">
+                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                        <input type="radio" name="tipo-pagamento" value="diarias" class="mr-3 h-5 w-5 text-blue-600">
+                                        <div>
+                                            <span class="font-medium">Pagamento de Diárias</span>
+                                            <p class="text-sm text-gray-600 mt-1">Pagamentos relacionados a deslocamentos e diárias de servidores</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <!-- Sub-opções para Diárias -->
+                                    <div class="sub-option hidden" id="subopcoes-diarias">
+                                        <div class="mb-3">
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                                <input type="radio" name="sub-tipo-diarias" value="diarias-locais" class="mr-3 h-5 w-5 text-blue-600">
+                                                <div>
+                                                    <span class="font-medium">Diárias Locais</span>
+                                                    <p class="text-sm text-gray-600 mt-1">Diárias para deslocamentos dentro do município/região</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div>
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                                <input type="radio" name="sub-tipo-diarias" value="diarias-interestaduais" class="mr-3 h-5 w-5 text-blue-600">
+                                                <div>
+                                                    <span class="font-medium">Diárias Interestaduais</span>
+                                                    <p class="text-sm text-gray-600 mt-1">Diárias para deslocamentos entre estados</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Opção Termos de Fomento -->
+                                <div class="mb-4">
+                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                        <input type="radio" name="tipo-pagamento" value="termos-fomento" class="mr-3 h-5 w-5 text-blue-600">
+                                        <div>
+                                            <span class="font-medium">Pagamento Financeiro de Termos de Fomento</span>
+                                            <p class="text-sm text-gray-600 mt-1">Pagamentos relacionados a termos de fomento e convênios</p>
+                                        </div>
+                                    </label>
+                                    
+                                    <!-- Sub-opções para Termos de Fomento -->
+                                    <div class="sub-option hidden" id="subopcoes-termos-fomento">
+                                        <div class="mb-3">
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                                <input type="radio" name="sub-tipo-termos" value="cmdp-i" class="mr-3 h-5 w-5 text-blue-600">
+                                                <div>
+                                                    <span class="font-medium">CMDCI (Conselho Municipal do Idoso)</span>
+                                                    <p class="text-sm text-gray-600 mt-1">Conselho Municipal dos Direitos da Criança e do Idoso</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                        <div>
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                                <input type="radio" name="sub-tipo-termos" value="cmdp-a" class="mr-3 h-5 w-5 text-blue-600">
+                                                <div>
+                                                    <span class="font-medium">CMDCA (Conselho Municipal da Criança e do Adolescente)</span>
+                                                    <p class="text-sm text-gray-600 mt-1">Conselho Municipal dos Direitos da Criança e do Adolescente</p>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Outros Pagamentos Financeiros -->
+                                <div>
+                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
+                                        <input type="radio" name="tipo-pagamento" value="outros" class="mr-3 h-5 w-5 text-blue-600">
+                                        <div>
+                                            <span class="font-medium">Outros Pagamentos Financeiros</span>
+                                            <p class="text-sm text-gray-600 mt-1">Demais tipos de pagamentos financeiros</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Formulário Dinâmico Baseado na Seleção -->
+                            <div id="formulario-dinamico-pagamentos" class="hidden">
+                                <!-- Cabeçalho Dinâmico -->
+                                <div class="bg-blue-100 p-4 rounded-lg mb-4">
+                                    <h4 id="titulo-formulario" class="font-bold text-blue-primary mb-2"></h4>
+                                    <p id="descricao-formulario" class="text-gray-700"></p>
+                                </div>
+                                
+                                <!-- Tabela de Dados -->
+                                <div class="overflow-x-auto mb-6">
+                                    <table class="min-w-full bg-white border border-gray-300">
+                                        <thead class="bg-blue-primary text-white">
+                                            <tr>
+                                                <th class="py-3 px-4 text-left">Número de Ofício</th>
+                                                <th class="py-3 px-4 text-left">Descrição</th>
+                                                <th class="py-3 px-4 text-left">Quantidade/Valor</th>
+                                                <th class="py-3 px-4 text-left">Detalhes</th>
+                                                <th class="py-3 px-4 text-left">Data</th>
+                                                <th class="py-3 px-4 text-left">Anexos</th>
+                                                <th class="py-3 px-4 text-left">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b border-gray-200">
+                                                <td class="py-3 px-4">
+                                                    <input type="text" id="numero-oficio" class="w-full p-2 border border-gray-300 rounded" placeholder="OF-2023-001">
+                                                </td>
+                                                <td class="py-3 px-4">
+                                                    <input type="text" id="descricao-pagamento" class="w-full p-2 border border-gray-300 rounded" placeholder="Descrição do pagamento">
+                                                </td>
+                                                <td class="py-3 px-4">
+                                                    <input type="text" id="valor-pagamento" class="w-full p-2 border border-gray-300 rounded" placeholder="R$ 0,00">
+                                                </td>
+                                                <td class="py-3 px-4">
+                                                    <input type="text" id="detalhes-pagamento" class="w-full p-2 border border-gray-300 rounded" placeholder="Detalhes adicionais">
+                                                </td>
+                                                <td class="py-3 px-4">
+                                                    <input type="date" id="data-pagamento" class="w-full p-2 border border-gray-300 rounded">
+                                                </td>
+                                                <td class="py-3 px-4">
+                                                    <button class="btn-anexar p-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                                        <i class="fas fa-paperclip mr-1"></i>Anexar
+                                                    </button>
+                                                </td>
+                                                <td class="py-3 px-4">
+                                                    <button class="btn-adicionar p-2 bg-green-500 text-white rounded hover:bg-green-600">
+                                                        <i class="fas fa-plus"></i>
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <!-- Campos Específicos para Diárias -->
+                                <div id="campos-diarias" class="hidden mb-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Servidor/Beneficiário:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Nome do servidor">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Cpf:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Número do CPF">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Período:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Ex: 01/03/2023 a 05/03/2023">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Número de Diárias:</label>
+                                            <input type="number" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="0">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Campos Específicos para Termos de Fomento -->
+                                <div id="campos-termos-fomento" class="hidden mb-6">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Número do Termo:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Número do termo de fomento">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Convênio/Parceiro:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Nome do convênio ou parceiro">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Objeto:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Objeto do termo de fomento">
+                                        </div>
+                                        <div>
+                                            <label class="block text-gray-700 font-medium mb-2">Valor Total do Termo:</label>
+                                            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="R$ 0,00">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Observações -->
+                                <div class="mb-6">
+                                    <label class="block text-gray-700 font-medium mb-2">Observações:</label>
+                                    <textarea class="w-full p-3 border border-gray-300 rounded-lg h-32" placeholder="Adicione observações sobre este processo..."></textarea>
+                                </div>
+                                
+                                <!-- Botão Enviar -->
+                                <div class="flex justify-end">
+                                    <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                        <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Formulário para Contratos de Licitações -->
+                        <div id="form-contratos-licitacoes" class="processo-form hidden">
+                            <div class="bg-blue-light p-4 rounded-lg mb-4">
+                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-file-contract mr-2"></i>Processo de Pagamento de Contratos de Licitações</h4>
+                                <p class="text-gray-700">Preencha os dados do processo de pagamento de contratos de licitação.</p>
+                            </div>
+                            
+                            <div class="overflow-x-auto mb-6">
+                                <table class="min-w-full bg-white border border-gray-300">
+                                    <thead class="bg-blue-primary text-white">
+                                        <tr>
+                                            <th class="py-3 px-4 text-left">Número de Ofício</th>
+                                            <th class="py-3 px-4 text-left">Descrição</th>
+                                            <th class="py-3 px-4 text-left">Quantidade/Valor</th>
+                                            <th class="py-3 px-4 text-left">Detalhes</th>
+                                            <th class="py-3 px-4 text-left">Data</th>
+                                            <th class="py-3 px-4 text-left">Anexos</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-200">
+                                            <td class="py-3 px-4">
+                                                <input type="text" class="w-full p-2 border border-gray-300 rounded" placeholder="LIC-2023-015">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <input type="text" class="w-full p-2 border border-gray-300 rounded" placeholder="Descrição do contrato">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <input type="text" class="w-full p-2 border border-gray-300 rounded" placeholder="R$ 50.000,00">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <input type="text" class="w-full p-2 border border-gray-300 rounded" placeholder="Detalhes do contrato">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <input type="date" class="w-full p-2 border border-gray-300 rounded">
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <button class="btn-anexar p-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                                    <i class="fas fa-paperclip mr-1"></i>Anexar
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Observações:</label>
+                                <textarea class="w-full p-3 border border-gray-300 rounded-lg h-32" placeholder="Adicione observações sobre este processo..."></textarea>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                    <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Formulário para Comunicação Interna -->
+                        <div id="form-comunicacao-interna" class="processo-form hidden">
+                            <div class="bg-blue-light p-4 rounded-lg mb-4">
+                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-comments mr-2"></i>Comunicação Interna</h4>
+                                <p class="text-gray-700">Preencha os dados para comunicação interna.</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Destino (Área):</label>
+                                    <select class="w-full p-3 border border-gray-300 rounded-lg">
+                                        <option>Recursos Humanos</option>
+                                        <option>Financeiro</option>
+                                        <option>Compras</option>
+                                        <option>Jurídico</option>
+                                        <option>Administrativo</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Pessoa (Destinatário):</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Nome do destinatário">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Número de Ofício:</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="CI-2023-001">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Descrição:</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Descrição da comunicação">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Quantidade/Valor:</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Opcional">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Data:</label>
+                                    <input type="date" class="w-full p-3 border border-gray-300 rounded-lg">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Detalhes:</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Detalhes da comunicação interna">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <button class="btn-anexar p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                    <i class="fas fa-paperclip mr-2"></i>Anexar Arquivos (PDF, Word, Excel, etc.)
+                                </button>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Observações:</label>
+                                <textarea class="w-full p-3 border border-gray-300 rounded-lg h-32" placeholder="Adicione observações sobre esta comunicação..."></textarea>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                    <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Formulário para Comunicação Externa -->
+                        <div id="form-comunicacao-externa" class="processo-form hidden">
+                            <div class="bg-blue-light p-4 rounded-lg mb-4">
+                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-envelope-open-text mr-2"></i>Comunicação Externa</h4>
+                                <p class="text-gray-700">Preencha os dados para comunicação externa.</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Destino (Área):</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Empresa/Órgão destino">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Pessoa (Destinatário):</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Nome do destinatário">
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Número de Ofício:</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="CE-2023-001">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Descrição:</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Descrição da comunicação">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Quantidade/Valor:</label>
+                                    <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Opcional">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 font-medium mb-2">Data:</label>
+                                    <input type="date" class="w-full p-3 border border-gray-300 rounded-lg">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 font-medium mb-2">Detalhes:</label>
+                                <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Detalhes da comunicação externa">
+                            </div>
+                            
+                            <div class="mb-4">
+                                <button class="btn-anexar p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                    <i class="fas fa-paperclip mr-2"></i>Anexar Arquivos (PDF, Word, Excel, etc.)
+                                </button>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label class="block text-gray-700 font-medium mb-2">Observações:</label>
+                                <textarea class="w-full p-3 border border-gray-300 rounded-lg h-32" placeholder="Adicione observações sobre esta comunicação..."></textarea>
+                            </div>
+                            
+                            <div class="flex justify-end">
+                                <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                    <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Página Tramitações -->
+                <div id="pagina-tramitacoes" class="conteudo-pagina hidden">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-blue-primary mb-4">Tramitações de Protocolos</h3>
+                        <p class="text-gray-600 mb-6">Pesquise, edite, exclua ou reencaminhe protocolos criados.</p>
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                            <div class="w-full md:w-auto">
+                                <div class="relative">
+                                    <input type="text" class="w-full md:w-80 p-3 pl-10 border border-gray-300 rounded-lg" placeholder="Pesquisar protocolo...">
+                                    <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                    <i class="fas fa-filter mr-1"></i>Filtrar
+                                </button>
+                                <button class="p-3 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                    <i class="fas fa-redo-alt mr-1"></i>Atualizar
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Lista de Protocolos -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                            <!-- Protocolo 1 - Pagamento de Diárias Locais -->
+                            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="1" data-tipo="diarias-locais">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Diárias Locais</span>
+                                        <h4 class="font-bold mt-2">OF-2023-105</h4>
+                                        <p class="text-gray-600 text-sm">Pagamento de diárias locais - Servidor João Silva</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs-sm text-gray-500">Início: 20/03/2023</span>
+                                        <div class="mt-1">
+                                            <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">No Prazo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="text-sm text-gray-600">
+                                        <i class="fas fa-user mr-1"></i>
+                                        <span>João Silva</span>
+                                    </div>
+                                    <button class="text-blue-600 hover:text-blue-800">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Protocolo 2 - CMDP-I -->
+                            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="2" data-tipo="cmdp-i">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-purple-100 text-purple-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">CMDP-I</span>
+                                        <h4 class="font-bold mt-2">OF-2023-106</h4>
+                                        <p class="text-gray-600 text-sm">Termo de Fomento - Convênio Educação</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs-sm text-gray-500">Início: 18/03/2023</span>
+                                        <div class="mt-1">
+                                            <span class="bg-yellow-100 text-yellow-800 text-xs-sm font-medium px-2 py-1 rounded">Pendente</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="text-sm text-gray-600">
+                                        <i class="fas fa-user mr-1"></i>
+                                        <span>Maria Santos</span>
+                                    </div>
+                                    <button class="text-blue-600 hover:text-blue-800">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Protocolo 3 - Diárias Interestaduais -->
+                            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="3" data-tipo="diarias-interestaduais">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-orange-100 text-orange-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Diárias Interestaduais</span>
+                                        <h4 class="font-bold mt-2">OF-2023-107</h4>
+                                        <p class="text-gray-600 text-sm">Deslocamento para congresso nacional</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs-sm text-gray-500">Início: 22/03/2023</span>
+                                        <div class="mt-1">
+                                            <span class="bg-red-100 text-red-800 text-xs-sm font-medium px-2 py-1 rounded">Atrasado</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="text-sm text-gray-600">
+                                        <i class="fas fa-user mr-1"></i>
+                                        <span>Carlos Oliveira</span>
+                                    </div>
+                                    <button class="text-blue-600 hover:text-blue-800">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Protocolo 4 - CMDP-A -->
+                            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="4" data-tipo="cmdp-a">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-pink-100 text-pink-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">CMDP-A</span>
+                                        <h4 class="font-bold mt-2">OF-2023-108</h4>
+                                        <p class="text-gray-600 text-sm">Termo administrativo - Projeto Social</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs-sm text-gray-500">Início: 19/03/2023</span>
+                                        <div class="mt-1">
+                                            <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">Concluído</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="text-sm text-gray-600">
+                                        <i class="fas fa-user mr-1"></i>
+                                        <span>Ana Costa</span>
+                                    </div>
+                                    <button class="text-blue-600 hover:text-blue-800">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Protocolo 5 - Contratos de Licitação -->
+                            <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="5" data-tipo="contratos-licitacoes">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <span class="bg-indigo-100 text-indigo-800 text-xs-sm font-medium px-2 py-1 rounded">Contratos/Licitação</span>
+                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Contrato</span>
+                                        <h4 class="font-bold mt-2">LIC-2023-015</h4>
+                                        <p class="text-gray-600 text-sm">Contrato de serviços de TI - Empresa XYZ</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs-sm text-gray-500">Início: 15/03/2023</span>
+                                        <div class="mt-1">
+                                            <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">No Prazo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div class="text-sm text-gray-600">
+                                        <i class="fas fa-user mr-1"></i>
+                                        <span>Roberto Lima</span>
+                                    </div>
+                                    <button class="text-blue-600 hover:text-blue-800">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Detalhes do Protocolo Selecionado -->
+                        <div id="detalhes-protocolo" class="hidden">
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <!-- Cabeçalho com status -->
+                                <div class="flex justify-between items-start mb-6">
+                                    <div>
+                                        <h4 id="protocolo-titulo" class="text-xl font-bold text-blue-primary">OF-2023-105 - Pagamento de Diárias Locais</h4>
+                                        <p id="protocolo-descricao" class="text-gray-600">Pagamento de diárias locais - Servidor João Silva</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <div id="protocolo-status" class="inline-block bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded mb-2">No Prazo</div>
+                                        <div class="text-sm text-gray-600">
+                                            <i class="far fa-clock mr-1"></i>
+                                            <span id="tempo-espera">Tempo de espera: 2 dias</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Timeline Dinâmica -->
+                                <div class="mb-8">
+                                    <h5 class="font-bold text-gray-700 mb-4">Status do Processo - Fluxo de Tramitação</h5>
+                                    <div id="timeline-container">
+                                        <!-- Timeline será gerada dinamicamente aqui -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Histórico -->
+                                <div>
+                                    <h5 class="font-bold text-gray-700 mb-4">Histórico de Envio</h5>
+                                    <div id="historico-container" class="space-y-4">
+                                        <!-- Histórico será gerado dinamicamente aqui -->
+                                    </div>
+                                </div>
+                                
+                                <!-- Botões de ação -->
+                                <div class="flex justify-end space-x-4 mt-8">
+                                    <button class="p-3 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600">
+                                        <i class="fas fa-edit mr-2"></i>Editar
+                                    </button>
+                                    <button class="p-3 bg-red-500 text-white rounded-lg hover:bg-red-600">
+                                        <i class="fas fa-trash-alt mr-2"></i>Excluir
+                                    </button>
+                                    <button class="p-3 bg-blue-primary text-white rounded-lg hover:bg-blue-800">
+                                        <i class="fas fa-redo-alt mr-2"></i>Reencaminhar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Página Relatórios -->
+                <div id="pagina-relatorios" class="conteudo-pagina hidden">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-blue-primary mb-4">Relatórios do Sistema</h3>
+                        <p class="text-gray-600 mb-6">Consulte os dados gerados pelo sistema de protocolos.</p>
+                        
+                        <!-- Indicadores -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <h4 class="font-bold text-blue-primary mb-4">Situação da Tramitação</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">No Prazo</span>
+                                            <span class="font-bold">35</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">Pendentes</span>
+                                            <span class="font-bold">18</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-yellow-500 h-2 rounded-full" style="width: 36%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">Atrasados</span>
+                                            <span class="font-bold">7</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-red-500 h-2 rounded-full" style="width: 14%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <h4 class="font-bold text-blue-primary mb-4">Protocolos por Tipo de Pagamento</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">Diárias Locais</span>
+                                            <span class="font-bold">25</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-green-500 h-2 rounded-full" style="width: 25%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">Diárias Interestaduais</span>
+                                            <span class="font-bold">12</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 12%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">CMDP-I</span>
+                                            <span class="font-bold">8</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-purple-500 h-2 rounded-full" style="width: 8%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between mb-1">
+                                            <span class="text-gray-700">CMDP-A</span>
+                                            <span class="font-bold">6</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-pink-500 h-2 rounded-full" style="width: 6%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg shadow-md p-6">
+                                <h4 class="font-bold text-blue-primary mb-4">Protocolos por Período</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Hoje</span>
+                                            <span class="font-bold">8</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Esta Semana</span>
+                                            <span class="font-bold">42</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Este Mês</span>
+                                            <span class="font-bold">127</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-gray-700">Este Ano</span>
+                                            <span class="font-bold">580</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tabela de Relatórios -->
+                        <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="flex justify-between items-center mb-6">
+                                <h4 class="font-bold text-blue-primary">Lista de Protocolos</h4>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200">
+                                        <i class="fas fa-download mr-1"></i>Exportar
+                                    </button>
+                                    <button class="p-2 bg-blue-primary text-white rounded-lg hover:bg-blue-800">
+                                        <i class="fas fa-print mr-1"></i>Imprimir
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="overflow-x-auto">
+                                <table class="min-w-full bg-white border border-gray-300">
+                                    <thead class="bg-blue-primary text-white">
+                                        <tr>
+                                            <th class="py-3 px-4 text-left">Protocolo</th>
+                                            <th class="py-3 px-4 text-left">Tipo Principal</th>
+                                            <th class="py-3 px-4 text-left">Sub-tipo</th>
+                                            <th class="py-3 px-4 text-left">Descrição</th>
+                                            <th class="py-3 px-4 text-left">Data</th>
+                                            <th class="py-3 px-4 text-left">Status</th>
+                                            <th class="py-3 px-4 text-left">Responsável</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                            <td class="py-3 px-4">OF-2023-105</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">Diárias Locais</span>
+                                            </td>
+                                            <td class="py-3 px-4">Pagamento de diárias locais - Servidor João Silva</td>
+                                            <td class="py-3 px-4">20/03/2023</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">No Prazo</span>
+                                            </td>
+                                            <td class="py-3 px-4">João Silva</td>
+                                        </tr>
+                                        
+                                        <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                            <td class="py-3 px-4">OF-2023-106</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-purple-100 text-purple-800 text-xs-sm font-medium px-2 py-1 rounded">CMDP-I</span>
+                                            </td>
+                                            <td class="py-3 px-4">Termo de Fomento - Convênio Educação</td>
+                                            <td class="py-3 px-4">18/03/2023</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-yellow-100 text-yellow-800 text-xs-sm font-medium px-2 py-1 rounded">Pendente</span>
+                                            </td>
+                                            <td class="py-3 px-4">Maria Santos</td>
+                                        </tr>
+                                        
+                                        <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                            <td class="py-3 px-4">OF-2023-107</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-orange-100 text-orange-800 text-xs-sm font-medium px-2 py-1 rounded">Diárias Interestaduais</span>
+                                            </td>
+                                            <td class="py-3 px-4">Deslocamento para congresso nacional</td>
+                                            <td class="py-3 px-4">22/03/2023</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-red-100 text-red-800 text-xs-sm font-medium px-2 py-1 rounded">Atrasado</span>
+                                            </td>
+                                            <td class="py-3 px-4">Carlos Oliveira</td>
+                                        </tr>
+                                        
+                                        <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                            <td class="py-3 px-4">OF-2023-108</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-pink-100 text-pink-800 text-xs-sm font-medium px-2 py-1 rounded">CMDP-A</span>
+                                            </td>
+                                            <td class="py-3 px-4">Termo administrativo - Projeto Social</td>
+                                            <td class="py-3 px-4">19/03/2023</td>
+                                            <td class="py-3 px-4">
+                                                <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">Concluído</span>
+                                            </td>
+                                            <td class="py-3 px-4">Ana Costa</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="flex justify-between items-center mt-6">
+                                <div class="text-gray-600">
+                                    Mostrando 4 de 180 registros
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <button class="p-2 border border-gray-300 rounded-lg bg-blue-50 text-blue-700">1</button>
+                                    <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">2</button>
+                                    <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">3</button>
+                                    <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">...</button>
+                                    <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DADOS DOS FLUXOS ====================
+        const FLUXOS_POR_TIPO = {
+            // Diárias Locais (fluxo padrão)
+            'diarias-locais': [
+                { setor: 'Setor', icon: 'fa-file-import', data: '20/03/2023' },
+                { setor: 'RH', icon: 'fa-search', data: '21/03/2023' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Secretaria de Administração', icon: 'fa-building', data: '-' },
+                { setor: 'Gabinete da Gestão', icon: 'fa-user-tie', data: '-' },
+                { setor: 'Secretaria de Administração', icon: 'fa-building', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Financeiro', icon: 'fa-money-bill-wave', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' }
+            ],
+            
+            // CMDCI e CMDCA
+            'cmdp-i': [
+                { setor: 'Setor', icon: 'fa-file-import', data: '18/03/2023' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'SEPLAN', icon: 'fa-chart-line', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Financeiro', icon: 'fa-money-bill-wave', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' }
+            ],
+            
+            'cmdp-a': [
+                { setor: 'Setor', icon: 'fa-file-import', data: '19/03/2023' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'SEPLAN', icon: 'fa-chart-line', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Financeiro', icon: 'fa-money-bill-wave', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' }
+            ],
+            
+            // Contratos e Licitações
+            'contratos-licitacoes': [
+                { setor: 'Setor', icon: 'fa-file-import', data: '15/03/2023' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' },
+                { setor: 'Gabinete', icon: 'fa-check-circle', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Financeiro', icon: 'fa-money-bill-wave', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' }
+            ],
+            
+            // Diárias Interestaduais
+            'diarias-interestaduais': [
+                { setor: 'Setor', icon: 'fa-file-import', data: '22/03/2023' },
+                { setor: 'Gabinete da Gestão', icon: 'fa-user-tie', data: '-' },
+                { setor: 'Setor', icon: 'fa-file-import', data: '-' },
+                { setor: 'RH', icon: 'fa-search', data: '-' },
+                { setor: 'Gabinete da Secretaria', icon: 'fa-user-tie', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Secretaria de Administração', icon: 'fa-building', data: '-' },
+                { setor: 'Gabinete da Gestão', icon: 'fa-user-tie', data: '-' },
+                { setor: 'Secretaria de Administração', icon: 'fa-building', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' },
+                { setor: 'Gabinete da Secretaria', icon: 'fa-user-tie', data: '-' },
+                { setor: 'Controle Interno', icon: 'fa-paper-plane', data: '-' },
+                { setor: 'Financeiro', icon: 'fa-money-bill-wave', data: '-' },
+                { setor: 'Contabilidade', icon: 'fa-calculator', data: '-' }
+            ]
+        };
+
+        const PROTOCOLOS = {
+            '1': {
+                titulo: 'OF-2023-105 - Pagamento de Diárias Locais',
+                descricao: 'Pagamento de diárias locais - Servidor João Silva',
+                status: 'No Prazo',
+                tempo: 'Tempo de espera: 2 dias',
+                tipo: 'diarias-locais',
+                historico: [
+                    { acao: 'Protocolo registrado', usuario: 'João Silva', data: '20/03/2023 09:30', descricao: 'Protocolo de pagamento de diárias locais criado e registrado no sistema.' },
+                    { acao: 'Encaminhado para análise financeira', usuario: 'Sistema', data: '20/03/2023 10:15', descricao: 'Protocolo encaminhado para o setor financeiro - departamento de diárias.' },
+                    { acao: 'Aguardando aprovação', usuario: 'Status atual', data: '21/03/2023 14:20', descricao: 'Processo em análise pelo responsável do setor de diárias.' }
+                ]
+            },
+            '2': {
+                titulo: 'OF-2023-106 - Termo de Fomento CMDCI',
+                descricao: 'Termo de Fomento - Convênio Educação',
+                status: 'Pendente',
+                tempo: 'Tempo de espera: 4 dias',
+                tipo: 'cmdp-i',
+                historico: [
+                    { acao: 'Protocolo registrado', usuario: 'Maria Santos', data: '18/03/2023 11:45', descricao: 'Termo de fomento registrado para convênio de educação.' },
+                    { acao: 'Encaminhado para análise jurídica', usuario: 'Sistema', data: '18/03/2023 14:20', descricao: 'Documentos encaminhados para análise jurídica.' }
+                ]
+            },
+            '3': {
+                titulo: 'OF-2023-107 - Pagamento de Diárias Interestaduais',
+                descricao: 'Deslocamento para congresso nacional',
+                status: 'Atrasado',
+                tempo: 'Atraso: 1 dia',
+                tipo: 'diarias-interestaduais',
+                historico: [
+                    { acao: 'Protocolo registrado', usuario: 'Carlos Oliveira', data: '22/03/2023 08:15', descricao: 'Solicitação de diárias para congresso nacional.' },
+                    { acao: 'Aguardando aprovação da chefia', usuario: 'Sistema', data: '22/03/2023 09:30', descricao: 'Aguardando autorização do departamento.' }
+                ]
+            },
+            '4': {
+                titulo: 'OF-2023-108 - Termo de Fomento CMDCA',
+                descricao: 'Termo administrativo - Projeto Social',
+                status: 'Concluído',
+                tempo: 'Concluído em: 21/03/2023',
+                tipo: 'cmdp-a',
+                historico: [
+                    { acao: 'Protocolo registrado', usuario: 'Ana Costa', data: '19/03/2023 10:00', descricao: 'Termo administrativo para projeto social.' },
+                    { acao: 'Aprovado pela diretoria', usuario: 'Diretoria', data: '20/03/2023 16:30', descricao: 'Projeto aprovado pela diretoria executiva.' },
+                    { acao: 'Processo concluído', usuario: 'Sistema', data: '21/03/2023 09:15', descricao: 'Processo finalizado com sucesso.' }
+                ]
+            },
+            '5': {
+                titulo: 'LIC-2023-015 - Contrato de Licitação',
+                descricao: 'Contrato de serviços de TI - Empresa XYZ',
+                status: 'No Prazo',
+                tempo: 'Tempo de espera: 3 dias',
+                tipo: 'contratos-licitacoes',
+                historico: [
+                    { acao: 'Protocolo registrado', usuario: 'Roberto Lima', data: '15/03/2023 14:20', descricao: 'Contrato de serviços de TI registrado no sistema.' },
+                    { acao: 'Encaminhado para contabilidade', usuario: 'Sistema', data: '16/03/2023 09:00', descricao: 'Documentos encaminhados para análise contábil.' }
+                ]
+            }
+        };
+
+        // ==================== FUNÇÕES UTILITÁRIAS ====================
+        function formatarData(data) {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return data.toLocaleDateString('pt-BR', options);
+        }
+
+        function criarTimeline(passos) {
+            let html = '';
+            
+            // Dividir os passos em linhas de 4 itens cada
+            for (let i = 0; i < passos.length; i += 4) {
+                const linhaPassos = passos.slice(i, i + 4);
+                
+                html += `<div class="flex flex-col md:flex-row justify-between items-center ${i > 0 ? 'mt-4' : ''}">`;
+                
+                linhaPassos.forEach((passo, index) => {
+                    const isActive = index === 0 && i === 0; // Primeiro passo ativo
+                    
+                    html += `
+                        <div class="timeline-item ${isActive ? 'active' : ''} text-center mb-4 md:mb-0">
+                            <div class="w-12 h-12 rounded-full ${isActive ? 'bg-blue-primary' : 'bg-gray-300'} flex items-center justify-center mx-auto mb-2">
+                                <i class="fas ${passo.icon} ${isActive ? 'text-white' : 'text-gray-700'}"></i>
+                            </div>
+                            <p class="font-medium timeline-step-text">${passo.setor}</p>
+                            <p class="timeline-step-detail text-gray-600">${passo.data}</p>
+                        </div>
+                    `;
+                    
+                    // Adicionar conector entre os itens (exceto o último da linha)
+                    if (index < linhaPassos.length - 1) {
+                        html += '<div class="hidden md:block flex-1 h-1 bg-gray-300"></div>';
+                    }
+                });
+                
+                html += '</div>';
+            }
+            
+            return html;
+        }
+
+        // ==================== CONFIGURAÇÃO INICIAL ====================
+        // Configuração da data atual
+        const dataAtual = document.getElementById('data-atual');
+        const hoje = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dataAtual.textContent = hoje.toLocaleDateString('pt-BR', options);
+        
+        // Navegação entre páginas
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove a classe ativa de todos os itens do menu
+                document.querySelectorAll('.menu-item').forEach(menuItem => {
+                    menuItem.classList.remove('bg-blue-800');
+                    menuItem.classList.add('hover:bg-blue-800');
+                });
+                
+                // Adiciona a classe ativa ao item clicado
+                this.classList.add('bg-blue-800');
+                this.classList.remove('hover:bg-blue-800');
+                
+                // Oculta todas as páginas
+                document.querySelectorAll('.conteudo-pagina').forEach(pagina => {
+                    pagina.classList.add('hidden');
+                });
+                
+                // Mostra a página correspondente
+                const targetId = this.id.replace('menu-', 'pagina-');
+                document.getElementById(targetId).classList.remove('hidden');
+                
+                // Atualiza o título da página
+                const tituloMap = {
+                    'inicio': 'Página Inicial',
+                    'processos': 'Processos',
+                    'tramitacoes': 'Tramitações',
+                    'relatorios': 'Relatórios'
+                };
+                const pagina = this.id.replace('menu-', '');
+                document.getElementById('titulo-pagina').textContent = tituloMap[pagina];
+            });
+        });
+        
+        // Seleção de tipo de processo
+        const selecaoProcesso = document.getElementById('selecao-processo');
+        selecaoProcesso.addEventListener('change', function() {
+            // Oculta todos os formulários
+            document.querySelectorAll('.processo-form').forEach(form => {
+                form.classList.add('hidden');
+            });
+            
+            // Mostra o formulário selecionado
+            if (this.value) {
+                document.getElementById(`form-${this.value}`).classList.remove('hidden');
+                
+                // Limpa seleções anteriores no formulário de pagamentos
+                if (this.value === 'pagamentos-financeiros') {
+                    limparSelecoesPagamentos();
+                }
+            }
+        });
+        
+        // Gerenciamento da seleção de tipo de pagamento financeiro
+        document.querySelectorAll('input[name="tipo-pagamento"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Oculta todas as sub-opções
+                document.querySelectorAll('.sub-option').forEach(sub => {
+                    sub.classList.add('hidden');
+                });
+                
+                // Oculta todos os campos específicos
+                document.getElementById('campos-diarias').classList.add('hidden');
+                document.getElementById('campos-termos-fomento').classList.add('hidden');
+                
+                // Oculta o formulário dinâmico
+                document.getElementById('formulario-dinamico-pagamentos').classList.add('hidden');
+                
+                // Mostra as sub-opções correspondentes
+                if (this.value === 'diarias') {
+                    document.getElementById('subopcoes-diarias').classList.remove('hidden');
+                    prepararFormularioDiarias();
+                } else if (this.value === 'termos-fomento') {
+                    document.getElementById('subopcoes-termos-fomento').classList.remove('hidden');
+                    prepararFormularioTermosFomento();
+                } else if (this.value === 'outros') {
+                    prepararFormularioOutros();
+                }
+            });
+        });
+        
+        // Gerenciamento da seleção de sub-tipo de diárias
+        document.querySelectorAll('input[name="sub-tipo-diarias"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                mostrarFormularioDinamico('diarias', this.value);
+            });
+        });
+        
+        // Gerenciamento da seleção de sub-tipo de termos de fomento
+        document.querySelectorAll('input[name="sub-tipo-termos"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                mostrarFormularioDinamico('termos-fomento', this.value);
+            });
+        });
+        
+        // Funções auxiliares
+        function limparSelecoesPagamentos() {
+            // Desmarca todos os radio buttons
+            document.querySelectorAll('input[name="tipo-pagamento"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            document.querySelectorAll('input[name="sub-tipo-diarias"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            document.querySelectorAll('input[name="sub-tipo-termos"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // Oculta sub-opções e formulário dinâmico
+            document.querySelectorAll('.sub-option').forEach(sub => {
+                sub.classList.add('hidden');
+            });
+            
+            document.getElementById('formulario-dinamico-pagamentos').classList.add('hidden');
+            document.getElementById('campos-diarias').classList.add('hidden');
+            document.getElementById('campos-termos-fomento').classList.add('hidden');
+        }
+        
+        function prepararFormularioDiarias() {
+            // Configura campos específicos para diárias
+            document.getElementById('campos-diarias').classList.remove('hidden');
+            document.getElementById('descricao-pagamento').placeholder = "Descrição das diárias";
+            document.getElementById('detalhes-pagamento').placeholder = "Detalhes do deslocamento";
+        }
+        
+        function prepararFormularioTermosFomento() {
+            // Configura campos específicos para termos de fomento
+            document.getElementById('campos-termos-fomento').classList.remove('hidden');
+            document.getElementById('descricao-pagamento').placeholder = "Descrição do termo de fomento";
+            document.getElementById('detalhes-pagamento').placeholder = "Detalhes do objeto do termo";
+        }
+        
+        function prepararFormularioOutros() {
+            // Configura campos para outros pagamentos
+            document.getElementById('campos-diarias').classList.add('hidden');
+            document.getElementById('campos-termos-fomento').classList.add('hidden');
+            document.getElementById('descricao-pagamento').placeholder = "Descrição do pagamento";
+            document.getElementById('detalhes-pagamento').placeholder = "Detalhes adicionais";
+            
+            mostrarFormularioDinamico('outros', 'outros');
+        }
+        
+        function mostrarFormularioDinamico(tipoPrincipal, subtipo) {
+            // Define títulos e descrições baseados na seleção
+            const titulos = {
+                'diarias-locais': 'Pagamento de Diárias Locais',
+                'diarias-interestaduais': 'Pagamento de Diárias Interestaduais',
+                'cmdp-i': 'Pagamento Financeiro de Termo de Fomento - CMDCI',
+                'cmdp-a': 'Pagamento Financeiro de Termo de Fomento - CMDCA',
+                'outros': 'Outros Pagamentos Financeiros'
+            };
+            
+            const descricoes = {
+                'diarias-locais': 'Preencha os dados do processo de pagamento de diárias locais.',
+                'diarias-interestaduais': 'Preencha os dados do processo de pagamento de diárias interestaduais.',
+                'cmdp-i': 'Preencha os dados do processo de pagamento financeiro de termos de fomento - CMDCI.',
+                'cmdp-a': 'Preencha os dados do processo de pagamento financeiro de termos de fomento - CMDCA.',
+                'outros': 'Preencha os dados do processo de outros pagamentos financeiros.'
+            };
+            
+            document.getElementById('titulo-formulario').textContent = titulos[subtipo] || 'Formulário de Pagamento';
+            document.getElementById('descricao-formulario').textContent = descricoes[subtipo] || 'Preencha os dados do processo.';
+            
+            // Mostra o formulário dinâmico
+            document.getElementById('formulario-dinamico-pagamentos').classList.remove('hidden');
+            
+            // Mostra campos específicos baseados no tipo
+            if (tipoPrincipal === 'diarias') {
+                document.getElementById('campos-diarias').classList.remove('hidden');
+                document.getElementById('campos-termos-fomento').classList.add('hidden');
+            } else if (tipoPrincipal === 'termos-fomento') {
+                document.getElementById('campos-diarias').classList.add('hidden');
+                document.getElementById('campos-termos-fomento').classList.remove('hidden');
+            } else {
+                document.getElementById('campos-diarias').classList.add('hidden');
+                document.getElementById('campos-termos-fomento').classList.add('hidden');
+            }
+        }
+        
+        // Seleção de protocolo na página de tramitações
+        document.querySelectorAll('.protocolo-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const protocoloId = this.getAttribute('data-id');
+                const tipoProcesso = this.getAttribute('data-tipo');
+                
+                // Atualiza os detalhes baseados no protocolo selecionado
+                atualizarDetalhesProtocolo(protocoloId, tipoProcesso);
+                
+                // Mostra a seção de detalhes
+                document.getElementById('detalhes-protocolo').classList.remove('hidden');
+                
+                // Rolar para a seção de detalhes
+                document.getElementById('detalhes-protocolo').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        function atualizarDetalhesProtocolo(id, tipoProcesso) {
+            const protocolo = PROTOCOLOS[id];
+            if (!protocolo) return;
+            
+            // Atualizar informações básicas
+            document.getElementById('protocolo-titulo').textContent = protocolo.titulo;
+            document.getElementById('protocolo-descricao').textContent = protocolo.descricao;
+            document.getElementById('protocolo-status').textContent = protocolo.status;
+            document.getElementById('protocolo-status').className = `inline-block ${
+                protocolo.status === 'No Prazo' ? 'bg-green-100 text-green-800' :
+                protocolo.status === 'Pendente' ? 'bg-yellow-100 text-yellow-800' :
+                protocolo.status === 'Atrasado' ? 'bg-red-100 text-red-800' :
+                'bg-gray-100 text-gray-800'
+            } text-sm font-medium px-3 py-1 rounded mb-2`;
+            document.getElementById('tempo-espera').textContent = protocolo.tempo;
+            
+            // Gerar timeline específica para o tipo de processo
+            const fluxo = FLUXOS_POR_TIPO[tipoProcesso] || FLUXOS_POR_TIPO['diarias-locais'];
+            const timelineHTML = criarTimeline(fluxo);
+            document.getElementById('timeline-container').innerHTML = timelineHTML;
+            
+            // Gerar histórico
+            const historicoHTML = protocolo.historico.map(item => `
+                <div class="border-l-4 border-blue-500 pl-4 py-2">
+                    <p class="font-medium">${item.acao}</p>
+                    <p class="text-sm text-gray-600">Por: ${item.usuario} • Em: ${item.data}</p>
+                    <p class="text-gray-700 mt-1">${item.descricao}</p>
+                </div>
+            `).join('');
+            
+            document.getElementById('historico-container').innerHTML = historicoHTML;
+        }
+        
+        // Configuração do gráfico
+        const ctx = document.getElementById('grafico-fluxos').getContext('2d');
+        const graficoFluxos = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                datasets: [
+                    {
+                        label: 'Pagamentos Financeiros',
+                        data: [12, 19, 8, 15, 12, 5, 9],
+                        backgroundColor: '#336699',
+                        borderColor: '#2a5780',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Contratos de Licitação',
+                        data: [5, 8, 6, 10, 7, 3, 4],
+                        backgroundColor: '#9c27b0',
+                        borderColor: '#7b1fa2',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Comunicação Interna',
+                        data: [8, 12, 10, 14, 11, 6, 8],
+                        backgroundColor: '#4caf50',
+                        borderColor: '#388e3c',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Comunicação Externa',
+                        data: [6, 9, 7, 11, 8, 4, 6],
+                        backgroundColor: '#ff9800',
+                        borderColor: '#f57c00',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Quantidade de Protocolos'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Dias da Semana'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+        
+        // Simulação de envio de processo
+        document.querySelectorAll('.btn-enviar').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Processo enviado com sucesso!');
+            });
+        });
+        
+        // Simulação de anexo de arquivos
+        document.querySelectorAll('.btn-anexar').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('Funcionalidade de anexar arquivos será implementada aqui!');
+            });
+        });
+        
+        // Inicialização: Página inicial ativa
+        document.getElementById('menu-inicio').click();
+    </script>
+</body>
+</html>

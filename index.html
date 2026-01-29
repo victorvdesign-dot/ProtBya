@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistema de Protocolo • Fluxo de Documentação</title>
+
+  <!-- Chart.js (gráfico da Página inicial) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --blue:#336699;            /* R:51 G:102 B:153 */
+      --white:#ffffff;
+      --black:#000000;
+      --bg:#ffffff;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+
+      /* degradês ascendentes (variações em azul) */
+      --g1: linear-gradient(135deg, #2f5f8f 0%, #336699 40%, #3b78b5 100%);
+      --g2: linear-gradient(135deg, #2a5682 0%, #336699 45%, #4a8bd1 100%);
+      --g3: linear-gradient(135deg, #274f78 0%, #336699 45%, #63a3e7 100%);
+      --g4: linear-gradient(135deg, #23486f 0%, #336699 45%, #77b6f2 100%);
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--black);
+      background:var(--bg);
+    }
+
+    .app{
+      display:grid;
+      grid-template-columns: 270px 1fr;
+      min-height:100vh;
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background:var(--blue);
+      color:var(--white);
+      padding:18px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 10px;
+      border-radius:14px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.16);
+    }
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: rgba(255,255,255,.22);
+      display:grid;place-items:center;
+      font-weight:800;
+    }
+    .brand h1{
+      font-size:14px;
+      margin:0;
+      line-height:1.2;
+      letter-spacing:.2px;
+    }
+    .brand p{
+      margin:0;
+      font-size:12px;
+      opacity:.85;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:8px;
+    }
+    .nav button{
+      all:unset;
+      cursor:pointer;
+      padding:12px 12px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.08);
+      transition: .15s ease;
+    }
+    .nav button:hover{ background: rgba(255,255,255,.14); }
+    .nav button.active{
+      background: rgba(255,255,255,.22);
+      border-color: rgba(255,255,255,.24);
+    }
+    .nav .label{
+      display:flex; align-items:center; gap:10px;
+      font-weight:600;
+    }
+    .pill{
+      font-size:11px;
+      padding:4px 9px;
+      border-radius:999px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.18);
+      opacity:.95;
+    }
+
+    .sidebar .footer{
+      margin-top:auto;
+      padding:12px 10px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.08);
+      font-size:12px;
+      line-height:1.35;
+      opacity:.95;
+    }
+
+    /* Main */
+    .main{
+      padding:22px 22px 26px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:14px 16px;
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      background:#fff;
+    }
+    .titlewrap{ display:flex; flex-direction:column; gap:3px; }
+    .titlewrap h2{
+      margin:0;
+      font-size:18px;
+      color:var(--blue); /* títulos de menu azul */
+      letter-spacing:.2px;
+    }
+    .titlewrap span{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .search{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      min-width:260px;
+    }
+    .search input{
+      border:none; outline:none;
+      width:100%;
+      font-size:13px;
+    }
+
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+      font-size:13px;
+      background: var(--blue);
+      color: #fff;
+      transition:.15s ease;
+    }
+    .btn:hover{ filter:brightness(.95); }
+    .btn.ghost{
+      background:#fff;
+      color: var(--blue);
+      border:1px solid var(--border);
+      font-weight:700;
+    }
+
+    /* Views */
+    .view{ display:none; }
+    .view.active{ display:block; }
+
+    /* Cards (Página inicial) */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap:14px;
+    }
+    .card{
+      border-radius:18px;
+      padding:16px;
+      color:#fff;
+      box-shadow: var(--shadow);
+      border:1px solid rgba(0,0,0,.06);
+      position:relative;
+      overflow:hidden;
+      min-height:92px;
+    }
+    .card .kpi{
+      font-size:28px;
+      font-weight:900;
+      margin-top:6px;
+      letter-spacing:.3px;
+    }
+    .card .label{
+      font-size:12px;
+      font-weight:700;
+      opacity:.95;
+    }
+    .card small{
+      display:block;
+      margin-top:8px;
+      opacity:.9;
+      font-size:12px;
+    }
+    .card::after{
+      content:"";
+      position:absolute;
+      right:-30px; top:-30px;
+      width:120px;height:120px;
+      border-radius:999px;
+      background: rgba(255,255,255,.14);
+      transform: rotate(10deg);
+    }
+    .g1{ background: var(--g1); }
+    .g2{ background: var(--g2); }
+    .g3{ background: var(--g3); }
+    .g4{ background: var(--g4); }
+
+    .panel{
+      border:1px solid var(--border);
+      border-radius:18px;
+      background:#fff;
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .panel h3{
+      margin:0 0 10px 0;
+      color: var(--blue);
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .panel .hint{
+      margin:0 0 12px 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Forms / tables */
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    .field{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    label{
+      font-size:12px;
+      color:#111827;
+      font-weight:700;
+    }
+    select, input[type="text"], input[type="number"], input[type="date"], textarea{
+      padding:10px 10px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      font-size:13px;
+      outline:none;
+      background:#fff;
+    }
+    textarea{ min-height: 90px; resize: vertical; }
+
+    .tablewrap{ overflow:auto; border:1px solid var(--border); border-radius:14px; }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:980px;
+      background:#fff;
+    }
+    th,td{
+      border-bottom:1px solid var(--border);
+      padding:10px;
+      font-size:13px;
+      vertical-align:middle;
+    }
+    th{
+      text-align:left;
+      color:var(--blue);
+      background: #f8fafc;
+      position:sticky;
+      top:0;
+      z-index:1;
+    }
+    td .mini{
+      width:100%;
+      padding:8px 9px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      font-size:13px;
+    }
+
+    .iconbtn{
+      border:none;
+      cursor:pointer;
+      padding:8px 10px;
+      border-radius:10px;
+      font-weight:900;
+      background: var(--blue);
+      color:#fff;
+    }
+    .iconbtn.ghost{
+      background:#fff;
+      color:var(--blue);
+      border:1px solid var(--border);
+    }
+
+    .screen-footer{
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px dashed var(--border);
+    }
+
+    /* Tramitações */
+    .kpi-badge{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid var(--border);
+      background:#fff;
+      box-shadow: var(--shadow);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:#22c55e;
+    }
+    .dot.warn{ background:#f59e0b; }
+    .dot.late{ background:#ef4444; }
+    .kpi-badge strong{ color:var(--blue); font-size:13px; }
+    .kpi-badge span{ color:var(--muted); font-size:12px; }
+
+    .timeline{
+      display:flex;
+      align-items:center;
+      gap:0;
+      margin: 12px 0 14px;
+      overflow:auto;
+      padding-bottom:6px;
+    }
+    .step{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:240px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:#fff;
+      position:relative;
+      box-shadow: var(--shadow);
+      margin-right:12px;
+    }
+    .step .num{
+      width:32px;height:32px;border-radius:12px;
+      display:grid; place-items:center;
+      background: rgba(51,102,153,.12);
+      color: var(--blue);
+      font-weight:900;
+    }
+    .step .meta{ display:flex; flex-direction:column; gap:2px; }
+    .step .meta b{ font-size:13px; color:#111827; }
+    .step .meta small{ font-size:12px; color:var(--muted); }
+
+    .history{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .hist-item{
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+      background:#fff;
+      box-shadow: var(--shadow);
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .hist-item b{ color:var(--blue); font-size:13px; }
+    .hist-item span{ color:var(--muted); font-size:12px; }
+    .hist-item p{ margin:6px 0 0 0; font-size:13px; }
+
+    /* Relatórios */
+    .report-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+    }
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .list .item{
+      padding:12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:#fff;
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .item .left{ display:flex; flex-direction:column; gap:3px; }
+    .item .left b{ color:var(--blue); }
+    .item .left small{ color:var(--muted); }
+
+    /* Responsivo */
+    @media (max-width: 1080px){
+      .grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .report-grid{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px){
+      .app{ grid-template-columns: 1fr; }
+      .sidebar{ border-radius:0; }
+      .search{ min-width: 160px; }
+      table{ min-width: 980px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>Protocolo • Fluxo</h1>
+          <p>Sistema simples e autodidático</p>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Menu lateral">
+        <button class="navbtn active" data-view="home">
+          <span class="label">🏠 Página inicial</span>
+          <span class="pill">Dashboard</span>
+        </button>
+        <button class="navbtn" data-view="processos">
+          <span class="label">🧾 Processos</span>
+          <span class="pill">Novo</span>
+        </button>
+        <button class="navbtn" data-view="tramitacoes">
+          <span class="label">🔁 Tramitações</span>
+          <span class="pill">Rastrear</span>
+        </button>
+        <button class="navbtn" data-view="relatorios">
+          <span class="label">📊 Relatórios</span>
+          <span class="pill">Dados</span>
+        </button>
+      </nav>
+
+      <div class="footer">
+        <b>Dica:</b> escolha um menu e siga os passos na tela. A interface foi desenhada para “aprender usando”.
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <section class="topbar">
+        <div class="titlewrap">
+          <h2 id="pageTitle">Página inicial</h2>
+          <span id="pageSubtitle">Resumo de protocolos e fluxos enviados na semana.</span>
+        </div>
+
+        <div class="actions">
+          <div class="search" title="Pesquisar (exemplo visual)">
+            🔎 <input id="globalSearch" type="text" placeholder="Pesquisar protocolo, ofício, destinatário..." />
+          </div>
+          <button class="btn ghost" id="btnHelp">Ajuda</button>
+          <button class="btn" id="btnPrimary">Ação</button>
+        </div>
+      </section>
+
+      <!-- VIEW: HOME -->
+      <section class="view active" id="view-home">
+        <div class="grid">
+          <div class="card g1">
+            <div class="label">Em trâmite</div>
+            <div class="kpi" id="kpiEmTramite">12</div>
+            <small>Protocolos em andamento</small>
+          </div>
+          <div class="card g2">
+            <div class="label">Pendentes</div>
+            <div class="kpi" id="kpiPendentes">4</div>
+            <small>Aguardando ação</small>
+          </div>
+          <div class="card g3">
+            <div class="label">No prazo</div>
+            <div class="kpi" id="kpiNoPrazo">10</div>
+            <small>Sem atraso</small>
+          </div>
+          <div class="card g4">
+            <div class="label">Concluídos</div>
+            <div class="kpi" id="kpiConcluidos">27</div>
+            <small>Finalizados</small>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:14px;">
+          <h3>Quantitativo de fluxos enviados na semana (por tipo)</h3>
+          <p class="hint">Exemplo visual — conecte seus dados reais no backend depois.</p>
+          <canvas id="weeklyChart" height="110"></canvas>
+        </div>
+      </section>
+
+      <!-- VIEW: PROCESSOS -->
+      <section class="view" id="view-processos">
+        <div class="panel">
+          <h3>Abrir novo processo de protocolo</h3>
+          <p class="hint">Selecione o tipo de processo e preencha as informações. O formulário muda conforme a escolha.</p>
+
+          <div class="field" style="max-width:420px;">
+            <label for="tipoProcesso">Tipo de processo</label>
+            <select id="tipoProcesso">
+              <option value="" selected disabled>Selecione...</option>
+              <option value="financeiro">Processo de pagamentos Financeiros</option>
+              <option value="licitacao">Processo de pagamento de contratos de licitações</option>
+              <option value="interna">Comunicação interna</option>
+              <option value="externa">Comunicação externa</option>
+            </select>
+          </div>
+
+          <!-- Campos extras: comunicação interna/externa -->
+          <div id="destinatariosBox" style="display:none; margin-top:14px;">
+            <div class="row">
+              <div class="field">
+                <label for="destinoArea">Destino (área)</label>
+                <input id="destinoArea" type="text" placeholder="Ex.: PGM, SEMDES, Contabilidade..." />
+              </div>
+              <div class="field">
+                <label for="destinoPessoa">Pessoa (destinatário)</label>
+                <input id="destinoPessoa" type="text" placeholder="Ex.: Nome do destinatário" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabela padrão (com variação: financeiro tem +malote) -->
+          <div id="tabelaBox" style="display:none; margin-top:14px;">
+            <div class="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:170px;">Número de ofício</th>
+                    <th style="min-width:240px;">Descrição</th>
+                    <th style="width:170px;">Quantidade/Valor</th>
+                    <th style="min-width:240px;">Detalhes</th>
+                    <th style="width:155px;">Data</th>
+                    <th style="width:210px;">Anexos</th>
+                    <th id="colMaisProcesso" style="width:180px; display:none;">Malote</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyLinhas">
+                  <!-- linhas via JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="field" style="margin-top:12px;">
+              <label for="observacoes">Observações</label>
+              <textarea id="observacoes" placeholder="Digite observações sobre o processo..."></textarea>
+            </div>
+
+            <div class="screen-footer">
+              <button class="btn ghost" id="btnLimpar">Limpar</button>
+              <button class="btn" id="btnEnviarProcesso">Enviar processo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: TRAMITAÇÕES -->
+      <section class="view" id="view-tramitacoes">
+        <div class="panel">
+          <h3>Pesquisar, editar, excluir e reencaminhar protocolos</h3>
+          <p class="hint">Clique em um protocolo para ver a timeline e o histórico de envio.</p>
+
+          <div class="row" style="grid-template-columns: 1.2fr .8fr;">
+            <div class="field">
+              <label for="buscaProtocolo">Pesquisar protocolo</label>
+              <input id="buscaProtocolo" type="text" placeholder="Ex.: 2026/000123, ofício 045/2026..." />
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <div style="display:flex; gap:10px;">
+                <button class="btn" id="btnBuscar">Buscar</button>
+                <button class="btn ghost" id="btnNovoExemplo">Carregar exemplo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tablewrap" style="margin-top:14px;">
+            <table style="min-width:820px;">
+              <thead>
+                <tr>
+                  <th style="width:160px;">Protocolo</th>
+                  <th>Tipo</th>
+                  <th style="width:170px;">Situação</th>
+                  <th style="width:170px;">Prazo</th>
+                  <th style="width:180px;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyProtocolos">
+                <!-- exemplo -->
+                <tr>
+                  <td><b>2026/000031</b></td>
+                  <td>Pagamentos Financeiros</td>
+                  <td>Em trâmite</td>
+                  <td>No prazo</td>
+                  <td>
+                    <button class="iconbtn ghost" onclick="openTramitacao('2026/000031')">Abrir</button>
+                    <button class="iconbtn ghost" onclick="alert('Editar (mock)')">Editar</button>
+                    <button class="iconbtn ghost" onclick="alert('Excluir (mock)')">Excluir</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Detalhe da tramitação -->
+        <div class="panel" id="tramitacaoDetalhe" style="display:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <h3 style="margin-bottom:4px;">Tramitação do protocolo: <span id="protSelecionado" style="color:#111827;"></span></h3>
+              <p class="hint" style="margin:0;">Timeline horizontal + histórico de envio.</p>
+            </div>
+
+            <!-- Indicador canto superior direito -->
+            <div class="kpi-badge" id="prazoBadge">
+              <div class="dot" id="prazoDot"></div>
+              <div style="display:flex; flex-direction:column; gap:2px;">
+                <strong id="prazoStatus">No prazo</strong>
+                <span id="tempoEspera">Tempo de espera: 2 dias</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline" id="timeline">
+            <!-- steps via JS -->
+          </div>
+
+          <h3 style="margin-top:10px;">Histórico de envio</h3>
+          <div class="history" id="history">
+            <!-- itens via JS -->
+          </div>
+
+          <div class="screen-footer">
+            <button class="btn ghost" onclick="alert('Reencaminhar (mock)')">Reencaminhar</button>
+            <button class="btn" onclick="alert('Exportar histórico (mock)')">Exportar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: RELATÓRIOS -->
+      <section class="view" id="view-relatorios">
+        <div class="report-grid">
+          <div class="panel">
+            <h3>Listagem de dados gerados</h3>
+            <p class="hint">Use estes blocos como base para conectar sua camada de dados e filtros (dia/mês/ano).</p>
+
+            <div class="list">
+              <div class="item">
+                <div class="left">
+                  <b>Situação da tramitação (Indicadores)</b>
+                  <small>no prazo • pendente • em trâmite • concluído • atrasado</small>
+                </div>
+                <button class="btn ghost" onclick="alert('Abrir relatório (mock)')">Ver</button>
+              </div>
+
+              <div class="item">
+                <div class="left">
+                  <b>Qtd. de protocolos por tipo de processo</b>
+                  <small>financeiro • licitação • comunicação interna • comunicação externa</small>
+                </div>
+                <button class="btn ghost" onclick="alert('Abrir relatório (mock)')">Ver</button>
+              </div>
+
+              <div class="item">
+                <div class="left">
+                  <b>Qtd. de protocolos por dia/mês/ano</b>
+                  <small>filtro por período + exportação</small>
+                </div>
+                <button class="btn ghost" onclick="alert('Abrir relatório (mock)')">Ver</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Filtros (modelo)</h3>
+            <p class="hint">Interface enxuta: escolha período e tipo.</p>
+
+            <div class="field">
+              <label for="filtroTipo">Tipo</label>
+              <select id="filtroTipo">
+                <option value="todos">Todos</option>
+                <option value="financeiro">Pagamentos Financeiros</option>
+                <option value="licitacao">Contratos/Licitações</option>
+                <option value="interna">Comunicação interna</option>
+                <option value="externa">Comunicação externa</option>
+              </select>
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+              <div class="field">
+                <label for="filtroIni">Início</label>
+                <input id="filtroIni" type="date" />
+              </div>
+              <div class="field">
+                <label for="filtroFim">Fim</label>
+                <input id="filtroFim" type="date" />
+              </div>
+            </div>
+
+            <div class="screen-footer">
+              <button class="btn ghost" onclick="alert('Limpar filtros (mock)')">Limpar</button>
+              <button class="btn" onclick="alert('Aplicar filtros (mock)')">Aplicar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // ====== Navegação entre telas (SPA simples) ======
+    const navButtons = Array.from(document.querySelectorAll(".navbtn"));
+    const views = {
+      home: document.getElementById("view-home"),
+      processos: document.getElementById("view-processos"),
+      tramitacoes: document.getElementById("view-tramitacoes"),
+      relatorios: document.getElementById("view-relatorios"),
+    };
+
+    const pageTitle = document.getElementById("pageTitle");
+    const pageSubtitle = document.getElementById("pageSubtitle");
+    const btnPrimary = document.getElementById("btnPrimary");
+
+    function setTopbar(viewKey){
+      const map = {
+        home: {
+          title: "Página inicial",
+          subtitle: "Resumo de protocolos e fluxos enviados na semana.",
+          action: "Novo processo",
+          onAction: () => go("processos")
+        },
+        processos: {
+          title: "Processos",
+          subtitle: "Abrir novos processos de protocolos para fluxo.",
+          action: "Enviar",
+          onAction: () => document.getElementById("btnEnviarProcesso").click()
+        },
+        tramitacoes: {
+          title: "Tramitações",
+          subtitle: "Pesquisar, editar, excluir e reencaminhar protocolos.",
+          action: "Carregar exemplo",
+          onAction: () => document.getElementById("btnNovoExemplo").click()
+        },
+        relatorios: {
+          title: "Relatórios",
+          subtitle: "Listagens e indicadores do sistema.",
+          action: "Aplicar filtros",
+          onAction: () => alert("Aplicar filtros (mock)")
+        },
+      };
+
+      pageTitle.textContent = map[viewKey].title;
+      pageSubtitle.textContent = map[viewKey].subtitle;
+      btnPrimary.textContent = map[viewKey].action;
+      btnPrimary.onclick = map[viewKey].onAction;
+    }
+
+    function go(viewKey){
+      navButtons.forEach(b => b.classList.toggle("active", b.dataset.view === viewKey));
+      Object.keys(views).forEach(k => views[k].classList.toggle("active", k === viewKey));
+      setTopbar(viewKey);
+      // sempre que abrir "Página inicial", rolar topo
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach(btn => btn.addEventListener("click", () => go(btn.dataset.view)));
+
+    // Ajuda
+    document.getElementById("btnHelp").addEventListener("click", () => {
+      alert(
+        "Ajuda rápida:\n\n" +
+        "• Página inicial: veja indicadores e o gráfico semanal.\n" +
+        "• Processos: selecione o tipo e preencha os campos.\n" +
+        "• Tramitações: clique em 'Abrir' para ver timeline e histórico.\n" +
+        "• Relatórios: escolha filtros e exporte (quando conectado ao backend)."
+      );
+    });
+
+    // ====== Gráfico semanal (Home) ======
+    const chartCtx = document.getElementById("weeklyChart");
+    const weeklyChart = new Chart(chartCtx, {
+      type: "bar",
+      data: {
+        labels: ["Financeiro", "Licitações", "Com. Interna", "Com. Externa"],
+        datasets: [{
+          label: "Enviados na semana",
+          data: [9, 4, 6, 3],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { display: true }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { precision: 0 }
+          }
+        }
+      }
+    });
+
+    // ====== Processos (condições 1..4) ======
+    const tipoProcesso = document.getElementById("tipoProcesso");
+    const destinatariosBox = document.getElementById("destinatariosBox");
+    const tabelaBox = document.getElementById("tabelaBox");
+    const tbodyLinhas = document.getElementById("tbodyLinhas");
+    const colMaisProcesso = document.getElementById("colMaisProcesso");
+
+    function createRow(isFinanceiro){
+      const tr = document.createElement("tr");
+
+      tr.innerHTML = `
+        <td><input class="mini" type="text" placeholder="Ex.: 045/2026" /></td>
+        <td><input class="mini" type="text" placeholder="Descrição do documento/processo" /></td>
+        <td><input class="mini" type="text" placeholder="Ex.: R$ 1.250,00" /></td>
+        <td><input class="mini" type="text" placeholder="Detalhes (setor, referência, etc.)" /></td>
+        <td><input class="mini" type="date" /></td>
+        <td>
+          <input class="mini" type="file" multiple
+            accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt,.csv" />
+        </td>
+      `;
+
+      if (isFinanceiro){
+        const td = document.createElement("td");
+        td.innerHTML = `
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="iconbtn" title="Adicionar ao malote">+</button>
+            <button class="iconbtn ghost" title="Remover linha">−</button>
+          </div>
+        `;
+        // remover linha (botão −)
+        td.querySelector("button.iconbtn.ghost").addEventListener("click", () => tr.remove());
+        // adicionar linha (botão +) cria nova linha
+        td.querySelector("button.iconbtn:not(.ghost)").addEventListener("click", () => {
+          tbodyLinhas.appendChild(createRow(true));
+        });
+        tr.appendChild(td);
+      } else {
+        // botão remover em qualquer tipo (no fim)
+        const td = document.createElement("td");
+        td.style.width = "180px";
+        td.innerHTML = `
+          <button class="iconbtn ghost" title="Remover linha">Remover</button>
+        `;
+        td.querySelector("button").addEventListener("click", () => tr.remove());
+        // Para tipos não-financeiro, essa coluna não aparece; o td só serve para controle se quiser.
+        td.style.display = "none";
+        tr.appendChild(td);
+      }
+
+      return tr;
+    }
+
+    function resetTable(isFinanceiro){
+      tbodyLinhas.innerHTML = "";
+      tbodyLinhas.appendChild(createRow(isFinanceiro));
+      // mostra ou esconde coluna "Malote"
+      colMaisProcesso.style.display = isFinanceiro ? "" : "none";
+      // também precisamos mostrar/esconder as células dessa coluna por linha
+      // (as novas linhas já nascem corretas pelo createRow)
+    }
+
+    tipoProcesso.addEventListener("change", () => {
+      const v = tipoProcesso.value;
+
+      if (!v){
+        destinatariosBox.style.display = "none";
+        tabelaBox.style.display = "none";
+        return;
+      }
+
+      // Condições 3 e 4: comunicação interna / externa => mostra destino(área) e pessoa
+      if (v === "interna" || v === "externa"){
+        destinatariosBox.style.display = "block";
+      } else {
+        destinatariosBox.style.display = "none";
+      }
+
+      // Condição 1: financeiro => tabela + botão “+” (malote)
+      const isFinanceiro = (v === "financeiro");
+      tabelaBox.style.display = "block";
+      resetTable(isFinanceiro);
+    });
+
+    document.getElementById("btnLimpar").addEventListener("click", () => {
+      tipoProcesso.value = "";
+      destinatariosBox.style.display = "none";
+      tabelaBox.style.display = "none";
+      document.getElementById("observacoes").value = "";
+      document.getElementById("destinoArea").value = "";
+      document.getElementById("destinoPessoa").value = "";
+    });
+
+    document.getElementById("btnEnviarProcesso").addEventListener("click", () => {
+      if (!tipoProcesso.value){
+        alert("Selecione o tipo de processo antes de enviar.");
+        return;
+      }
+      alert("Enviar processo (mock).\n\nAqui você integra o backend para salvar e iniciar o fluxo.");
+      // opcional: enviar para Tramitações
+      go("tramitacoes");
+    });
+
+    // ====== Tramitações (timeline + indicador de prazo + histórico) ======
+    const detalhe = document.getElementById("tramitacaoDetalhe");
+    const protSelecionado = document.getElementById("protSelecionado");
+    const timeline = document.getElementById("timeline");
+    const history = document.getElementById("history");
+
+    const prazoDot = document.getElementById("prazoDot");
+    const prazoStatus = document.getElementById("prazoStatus");
+    const tempoEspera = document.getElementById("tempoEspera");
+
+    function setPrazoBadge(status){
+      // status: "ok" | "warn" | "late"
+      prazoDot.className = "dot";
+      if (status === "warn") prazoDot.classList.add("warn");
+      if (status === "late") prazoDot.classList.add("late");
+
+      if (status === "ok"){
+        prazoStatus.textContent = "No prazo";
+        tempoEspera.textContent = "Tempo de espera: 2 dias";
+      }
+      if (status === "warn"){
+        prazoStatus.textContent = "Atenção (quase vencendo)";
+        tempoEspera.textContent = "Tempo de espera: 6 dias";
+      }
+      if (status === "late"){
+        prazoStatus.textContent = "Fora do prazo";
+        tempoEspera.textContent = "Tempo de espera: 10 dias";
+      }
+    }
+
+    function buildTimeline(steps){
+      timeline.innerHTML = "";
+      steps.forEach((s, idx) => {
+        const div = document.createElement("div");
+        div.className = "step";
+        div.innerHTML = `
+          <div class="num">${idx + 1}</div>
+          <div class="meta">
+            <b>${s.titulo}</b>
+            <small>${s.sub}</small>
+          </div>
+        `;
+        timeline.appendChild(div);
+      });
+    }
+
+    function buildHistory(items){
+      history.innerHTML = "";
+      items.forEach(it => {
+        const div = document.createElement("div");
+        div.className = "hist-item";
+        div.innerHTML = `
+          <div>
+            <b>${it.etapa}</b>
+            <span> • ${it.data}</span>
+            <p>${it.obs}</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:flex-start;">
+            <button class="iconbtn ghost" onclick="alert('Ver anexos (mock)')">Anexos</button>
+          </div>
+        `;
+        history.appendChild(div);
+      });
+    }
+
+    // Expor função global (usada no onclick da tabela)
+    window.openTramitacao = function(protocolo){
+      protSelecionado.textContent = protocolo;
+      detalhe.style.display = "block";
+
+      // Exemplo: passos variam por tipo (mock)
+      const steps = [
+        { titulo: "Criado", sub: "Protocolo registrado no sistema" },
+        { titulo: "Encaminhado", sub: "Enviado ao setor responsável" },
+        { titulo: "Em análise", sub: "Aguardando conferência/parecer" },
+        { titulo: "Concluído", sub: "Finalização e arquivamento" },
+      ];
+      buildTimeline(steps);
+
+      const hist = [
+        { etapa: "Criado", data: "21/01/2026 09:12", obs: "Protocolo gerado e anexos adicionados." },
+        { etapa: "Encaminhado", data: "21/01/2026 09:20", obs: "Enviado para setor destino." },
+        { etapa: "Em análise", data: "21/01/2026 10:05", obs: "Em conferência de documentos." },
+      ];
+      buildHistory(hist);
+
+      // indicador de prazo (mock)
+      setPrazoBadge("ok");
+
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    };
+
+    document.getElementById("btnBuscar").addEventListener("click", () => {
+      alert("Buscar (mock) — conecte ao backend para filtrar resultados.");
+    });
+
+    document.getElementById("btnNovoExemplo").addEventListener("click", () => {
+      // adiciona um exemplo extra
+      const tbody = document.getElementById("tbodyProtocolos");
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><b>2026/000044</b></td>
+        <td>Comunicação externa</td>
+        <td>Pendente</td>
+        <td>Atenção</td>
+        <td>
+          <button class="iconbtn ghost" onclick="openTramitacao('2026/000044')">Abrir</button>
+          <button class="iconbtn ghost" onclick="alert('Editar (mock)')">Editar</button>
+          <button class="iconbtn ghost" onclick="alert('Excluir (mock)')">Excluir</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      alert("Exemplo carregado.");
+    });
+
+    // ====== Busca global (visual) ======
+    document.getElementById("globalSearch").addEventListener("keydown", (e) => {
+      if (e.key === "Enter"){
+        alert("Pesquisa global (mock): " + e.target.value);
+      }
+    });
+
+    // Inicial
+    setTopbar("home");
+  </script>
+</body>
+</html>
