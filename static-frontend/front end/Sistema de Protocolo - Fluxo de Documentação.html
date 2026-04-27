@@ -1,33 +1,33 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
+<!-- saved from url=(0080)file:///C:/Users/Gest%C3%A3o/Documents/ProtoFlow/static-front-end/Protocolo.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Protocolo - Fluxo de Documentação</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./Sistema de Protocolo - Fluxo de Documentação_files/saved_resource"></script>
     <!-- Chart.js para gráficos -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="./Sistema de Protocolo - Fluxo de Documentação_files/chart.js.download"></script>
     <!-- Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./Sistema de Protocolo - Fluxo de Documentação_files/all.min.css">
     <style>
-        .sidebar-blue {
-            background-color: #336699;
+        .sidebar-menta {
+            background-color: #3eb489; /* VERDE MENTA PRINCIPAL */
         }
-        .text-blue-primary {
-            color: #336699;
+        .text-menta-primary {
+            color: #2d8b65; /* VERDE MENTA ESCURO PARA TEXTOS */
         }
-        .bg-blue-primary {
-            background-color: #336699;
+        .bg-menta-primary {
+            background-color: #3eb489; /* VERDE MENTA PARA BOTÕES E FUNDOS */
         }
-        .bg-blue-light {
-            background-color: #e6f0ff;
+        .bg-menta-light {
+            background-color: #e8f8f3; /* MENTA BEM CLARO PARA FUNDOS */
         }
-        .bg-blue-gradient {
-            background: linear-gradient(to bottom, #336699, #4a8ccc);
+        .bg-menta-gradient {
+            background: linear-gradient(to bottom, #3eb489, #5cd6b4); /* GRADIENTE MENTA */
         }
         .timeline-item.active > div:first-child {
-            background-color: #336699;
+            background-color: #2d8b65; /* MENTA ESCURO PARA TIMELINE ATIVA */
             color: white;
         }
         .timeline-item > div:first-child {
@@ -42,7 +42,7 @@
         }
         .sub-option {
             margin-left: 40px;
-            border-left: 2px solid #336699;
+            border-left: 2px solid #5cd6b4; /* MENTA CLARO PARA BORDAS */
             padding-left: 15px;
             margin-top: 10px;
             margin-bottom: 10px;
@@ -57,48 +57,71 @@
         .timeline-step-detail {
             font-size: 0.65rem;
         }
-        .timeline-connector {
-            height: 1px;
-            background-color: #cbd5e0;
-        }
         .protocolo-badge {
             @apply text-xs font-medium px-2 py-1 rounded;
         }
+        .logo-tramita {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #ffffff, #c2f5e6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bg-menta-suave {
+            background-color: #5cd6b4; /* MENTA SUAVE */
+        }
+        .bg-menta-escuro {
+            background-color: #2d8b65; /* MENTA ESCURO */
+        }
+        .text-menta-escuro {
+            color: #2d8b65; /* MENTA ESCURO PARA TEXTOS */
+        }
+        .border-menta {
+            border-color: #3eb489; /* MENTA PARA BORDAS */
+        }
+        .hover-bg-menta:hover {
+            background-color: #2d8b65 !important;
+        }
+        .focus-ring-menta:focus {
+            ring-color: #3eb489 !important;
+        }
     </style>
-</head>
-<body class="bg-white text-black">
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.-right-1{right:-0.25rem}.-top-1{top:-0.25rem}.left-3{left:0.75rem}.top-3\.5{top:0.875rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:0.25rem}.ml-3{margin-left:0.75rem}.mr-1{margin-right:0.25rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-32{height:8rem}.h-5{height:1.25rem}.h-80{height:20rem}.h-screen{height:100vh}.w-10{width:2.5rem}.w-5{width:1.25rem}.w-64{width:16rem}.w-full{width:100%}.min-w-full{min-width:100%}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-500{--tw-border-opacity:1;border-color:rgb(107 114 128 / var(--tw-border-opacity, 1))}.border-teal-500{--tw-border-opacity:1;border-color:rgb(20 184 166 / var(--tw-border-opacity, 1))}.border-yellow-500{--tw-border-opacity:1;border-color:rgb(234 179 8 / var(--tw-border-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-pink-100{--tw-bg-opacity:1;background-color:rgb(252 231 243 / var(--tw-bg-opacity, 1))}.bg-pink-500{--tw-bg-opacity:1;background-color:rgb(236 72 153 / var(--tw-bg-opacity, 1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255 / var(--tw-bg-opacity, 1))}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-teal-100{--tw-bg-opacity:1;background-color:rgb(204 251 241 / var(--tw-bg-opacity, 1))}.bg-teal-500{--tw-bg-opacity:1;background-color:rgb(20 184 166 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-100{--tw-bg-opacity:1;background-color:rgb(254 249 195 / var(--tw-bg-opacity, 1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pl-10{padding-left:2.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-green-500{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-pink-600{--tw-text-opacity:1;color:rgb(219 39 119 / var(--tw-text-opacity, 1))}.text-pink-800{--tw-text-opacity:1;color:rgb(157 23 77 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-teal-500{--tw-text-opacity:1;color:rgb(20 184 166 / var(--tw-text-opacity, 1))}.text-teal-600{--tw-text-opacity:1;color:rgb(13 148 136 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-500{--tw-text-opacity:1;color:rgb(234 179 8 / var(--tw-text-opacity, 1))}.text-yellow-600{--tw-text-opacity:1;color:rgb(202 138 4 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-teal-600:hover{--tw-bg-opacity:1;background-color:rgb(13 148 136 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-600:hover{--tw-bg-opacity:1;background-color:rgb(202 138 4 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}@media (min-width: 768px){.md\:w-1\/2{width:50%}.md\:w-80{width:20rem}.md\:w-auto{width:auto}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="bg-gray-50 text-gray-800">
     <div class="flex h-screen">
         <!-- Barra Lateral -->
-        <div class="sidebar-blue w-64 flex flex-col text-white">
+        <div class="sidebar-menta w-64 flex flex-col text-white">
             <!-- Logo -->
-            <div class="p-6 text-center border-b border-blue-800">
-                <h1 class="text-2xl font-bold"><i class="fas fa-file-contract mr-2"></i>ProtoFlow</h1>
-                <p class="text-sm text-blue-200 mt-1">Sistema de Fluxo de Documentação</p>
+            <div class="p-6 text-center border-b border-menta-escuro">
+                <h1 class="logo-tramita mb-2"><i class="fas fa-exchange-alt mr-2"></i>TRAMITA</h1>
+                <p class="text-sm text-menta-light mt-1">Sistema de Fluxo de Documentação</p>
             </div>
             
             <!-- Menu -->
             <nav class="flex-1 p-4">
                 <ul class="space-y-2">
                     <li>
-                        <a href="#" id="menu-inicio" class="menu-item flex items-center p-3 rounded-lg bg-blue-800">
+                        <a href="file:///C:/Users/Gest%C3%A3o/Documents/ProtoFlow/static-front-end/Protocolo.html#" id="menu-inicio" class="menu-item flex items-center p-3 rounded-lg bg-menta-escuro">
                             <i class="fas fa-home mr-3"></i>
                             <span>Página Inicial</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" id="menu-processos" class="menu-item flex items-center p-3 rounded-lg hover:bg-blue-800">
+                        <a href="file:///C:/Users/Gest%C3%A3o/Documents/ProtoFlow/static-front-end/Protocolo.html#" id="menu-processos" class="menu-item flex items-center p-3 rounded-lg hover:bg-menta-escuro">
                             <i class="fas fa-folder-open mr-3"></i>
                             <span>Processos</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" id="menu-tramitacoes" class="menu-item flex items-center p-3 rounded-lg hover:bg-blue-800">
+                        <a href="file:///C:/Users/Gest%C3%A3o/Documents/ProtoFlow/static-front-end/Protocolo.html#" id="menu-tramitacoes" class="menu-item flex items-center p-3 rounded-lg hover:bg-menta-escuro">
                             <i class="fas fa-exchange-alt mr-3"></i>
                             <span>Tramitações</span>
                         </a>
                     </li>
                     <li>
-                        <a href="#" id="menu-relatorios" class="menu-item flex items-center p-3 rounded-lg hover:bg-blue-800">
+                        <a href="file:///C:/Users/Gest%C3%A3o/Documents/ProtoFlow/static-front-end/Protocolo.html#" id="menu-relatorios" class="menu-item flex items-center p-3 rounded-lg hover:bg-menta-escuro">
                             <i class="fas fa-chart-bar mr-3"></i>
                             <span>Relatórios</span>
                         </a>
@@ -107,14 +130,14 @@
             </nav>
             
             <!-- Usuário -->
-            <div class="p-4 border-t border-blue-800">
+            <div class="p-4 border-t border-menta-escuro">
                 <div class="flex items-center">
-                    <div class="w-10 h-10 rounded-full bg-blue-800 flex items-center justify-center">
+                    <div class="w-10 h-10 rounded-full bg-menta-escuro flex items-center justify-center">
                         <i class="fas fa-user"></i>
                     </div>
                     <div class="ml-3">
                         <p class="font-medium">Usuário Admin</p>
-                        <p class="text-sm text-blue-200">Administrador</p>
+                        <p class="text-sm text-menta-light">Administrador</p>
                     </div>
                 </div>
             </div>
@@ -123,15 +146,15 @@
         <!-- Área Principal -->
         <div class="flex-1 flex flex-col overflow-hidden">
             <!-- Header -->
-            <header class="bg-white border-b p-4 flex justify-between items-center">
-                <h2 id="titulo-pagina" class="text-2xl font-bold text-blue-primary">Página Inicial</h2>
+            <header class="bg-white border-b border-gray-200 p-4 flex justify-between items-center">
+                <h2 id="titulo-pagina" class="text-2xl font-bold text-menta-primary">Página Inicial</h2>
                 <div class="flex items-center space-x-4">
                     <div class="relative">
                         <i class="fas fa-bell text-gray-600 text-xl"></i>
                         <span class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">3</span>
                     </div>
                     <div class="text-gray-700">
-                        <span id="data-atual" class="font-medium"></span>
+                        <span id="data-atual" class="font-medium">quarta-feira, 4 de fevereiro de 2026</span>
                     </div>
                 </div>
             </header>
@@ -142,15 +165,15 @@
                 <div id="pagina-inicio" class="conteudo-pagina">
                     <!-- Cards de Protocolos -->
                     <div class="mb-8">
-                        <h3 class="text-xl font-bold text-blue-primary mb-4">Resumo de Protocolos</h3>
+                        <h3 class="text-xl font-bold text-menta-primary mb-4">Resumo de Protocolos</h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-blue-500">
+                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-menta-primary">
                                 <div class="flex justify-between items-start">
                                     <div>
-                                        <p class="text-gray-500">Em Trâmite</p>
-                                        <p class="text-3xl font-bold mt-2">42</p>
+                                        <p class="text-gray-600">Em Trâmite</p>
+                                        <p class="text-3xl font-bold mt-2 text-menta-primary">42</p>
                                     </div>
-                                    <div class="text-blue-500 text-2xl">
+                                    <div class="text-menta-primary text-2xl">
                                         <i class="fas fa-hourglass-half"></i>
                                     </div>
                                 </div>
@@ -163,8 +186,8 @@
                             <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-yellow-500">
                                 <div class="flex justify-between items-start">
                                     <div>
-                                        <p class="text-gray-500">Pendentes</p>
-                                        <p class="text-3xl font-bold mt-2">18</p>
+                                        <p class="text-gray-600">Pendentes</p>
+                                        <p class="text-3xl font-bold mt-2 text-yellow-600">18</p>
                                     </div>
                                     <div class="text-yellow-500 text-2xl">
                                         <i class="fas fa-clock"></i>
@@ -176,13 +199,13 @@
                                 </div>
                             </div>
                             
-                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-green-500">
+                            <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-teal-500">
                                 <div class="flex justify-between items-start">
                                     <div>
-                                        <p class="text-gray-500">No Prazo</p>
-                                        <p class="text-3xl font-bold mt-2">35</p>
+                                        <p class="text-gray-600">No Prazo</p>
+                                        <p class="text-3xl font-bold mt-2 text-teal-600">35</p>
                                     </div>
-                                    <div class="text-green-500 text-2xl">
+                                    <div class="text-teal-500 text-2xl">
                                         <i class="fas fa-check-circle"></i>
                                     </div>
                                 </div>
@@ -195,8 +218,8 @@
                             <div class="bg-white rounded-lg shadow-md p-6 card-hover border-l-4 border-gray-500">
                                 <div class="flex justify-between items-start">
                                     <div>
-                                        <p class="text-gray-500">Concluídos</p>
-                                        <p class="text-3xl font-bold mt-2">127</p>
+                                        <p class="text-gray-600">Concluídos</p>
+                                        <p class="text-3xl font-bold mt-2 text-gray-700">127</p>
                                     </div>
                                     <div class="text-gray-500 text-2xl">
                                         <i class="fas fa-archive"></i>
@@ -211,10 +234,10 @@
                     </div>
                     
                     <!-- Gráfico -->
-                    <div class="bg-white rounded-lg shadow-md p-6">
-                        <h3 class="text-xl font-bold text-blue-primary mb-4">Fluxos Enviados na Semana por Tipo</h3>
+                    <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                        <h3 class="text-xl font-bold text-menta-primary mb-4">Fluxos Enviados na Semana por Tipo</h3>
                         <div class="h-80">
-                            <canvas id="grafico-fluxos"></canvas>
+                            <canvas id="grafico-fluxos" width="997" height="320" style="display: block; box-sizing: border-box; height: 320px; width: 997px;"></canvas>
                         </div>
                     </div>
                 </div>
@@ -222,13 +245,13 @@
                 <!-- Página Processos -->
                 <div id="pagina-processos" class="conteudo-pagina hidden">
                     <div class="mb-6">
-                        <h3 class="text-xl font-bold text-blue-primary mb-4">Novo Processo de Protocolo</h3>
+                        <h3 class="text-xl font-bold text-menta-primary mb-4">Novo Processo de Protocolo</h3>
                         <p class="text-gray-600 mb-6">Selecione o tipo de processo para iniciar o protocolo.</p>
                         
                         <!-- Seleção de Processo -->
                         <div class="mb-8">
                             <label class="block text-gray-700 font-medium mb-2">Tipo de Processo:</label>
-                            <select id="selecao-processo" class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <select id="selecao-processo" class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-menta-primary">
                                 <option value="">Selecione um processo</option>
                                 <option value="pagamentos-financeiros">Processo de Pagamentos Financeiros</option>
                                 <option value="contratos-licitacoes">Processo de Licitações e Contrato</option>
@@ -239,8 +262,8 @@
                         
                         <!-- Formulário para Pagamentos Financeiros -->
                         <div id="form-pagamentos-financeiros" class="processo-form hidden">
-                            <div class="bg-blue-light p-4 rounded-lg mb-4">
-                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-money-check-alt mr-2"></i>Processo de Pagamentos Financeiros</h4>
+                            <div class="bg-menta-light p-4 rounded-lg mb-4 border border-menta-suave">
+                                <h4 class="font-bold text-menta-primary mb-2"><i class="fas fa-money-check-alt mr-2"></i>Processo de Pagamentos Financeiros</h4>
                                 <p class="text-gray-700">Selecione o tipo de pagamento financeiro.</p>
                             </div>
                             
@@ -250,8 +273,8 @@
                                 
                                 <!-- Opção Diárias -->
                                 <div class="mb-4">
-                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                        <input type="radio" name="tipo-pagamento" value="diarias" class="mr-3 h-5 w-5 text-blue-600">
+                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                        <input type="radio" name="tipo-pagamento" value="diarias" class="mr-3 h-5 w-5 text-menta-primary">
                                         <div>
                                             <span class="font-medium">Pagamento de Diárias</span>
                                             <p class="text-sm text-gray-600 mt-1">Pagamentos relacionados a deslocamentos e diárias de servidores</p>
@@ -261,8 +284,8 @@
                                     <!-- Sub-opções para Diárias -->
                                     <div class="sub-option hidden" id="subopcoes-diarias">
                                         <div class="mb-3">
-                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                                <input type="radio" name="sub-tipo-diarias" value="diarias-locais" class="mr-3 h-5 w-5 text-blue-600">
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                                <input type="radio" name="sub-tipo-diarias" value="diarias-locais" class="mr-3 h-5 w-5 text-menta-primary">
                                                 <div>
                                                     <span class="font-medium">Diárias Locais</span>
                                                     <p class="text-sm text-gray-600 mt-1">Diárias para deslocamentos dentro do município/região</p>
@@ -270,8 +293,8 @@
                                             </label>
                                         </div>
                                         <div>
-                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                                <input type="radio" name="sub-tipo-diarias" value="diarias-interestaduais" class="mr-3 h-5 w-5 text-blue-600">
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                                <input type="radio" name="sub-tipo-diarias" value="diarias-interestaduais" class="mr-3 h-5 w-5 text-menta-primary">
                                                 <div>
                                                     <span class="font-medium">Diárias Interestaduais</span>
                                                     <p class="text-sm text-gray-600 mt-1">Diárias para deslocamentos entre estados</p>
@@ -283,8 +306,8 @@
                                 
                                 <!-- Opção Termos de Fomento -->
                                 <div class="mb-4">
-                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                        <input type="radio" name="tipo-pagamento" value="termos-fomento" class="mr-3 h-5 w-5 text-blue-600">
+                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                        <input type="radio" name="tipo-pagamento" value="termos-fomento" class="mr-3 h-5 w-5 text-menta-primary">
                                         <div>
                                             <span class="font-medium">Pagamento Financeiro de Termos de Fomento</span>
                                             <p class="text-sm text-gray-600 mt-1">Pagamentos relacionados a termos de fomento e convênios</p>
@@ -294,19 +317,19 @@
                                     <!-- Sub-opções para Termos de Fomento -->
                                     <div class="sub-option hidden" id="subopcoes-termos-fomento">
                                         <div class="mb-3">
-                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                                <input type="radio" name="sub-tipo-termos" value="cmdp-i" class="mr-3 h-5 w-5 text-blue-600">
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                                <input type="radio" name="sub-tipo-termos" value="cmdp-i" class="mr-3 h-5 w-5 text-menta-primary">
                                                 <div>
-                                                    <span class="font-medium">CMDCI (Conselho Municipal do Idoso)</span>
-                                                    <p class="text-sm text-gray-600 mt-1">Conselho Municipal dos Direitos da Criança e do Idoso</p>
+                                                    <span class="font-medium">CMDPI (Conselho Municipal dos direitos da pessoa Idosa)</span>
+                                                    <p class="text-sm text-gray-600 mt-1">Conselho Municipal dos direitos da Criança e do Idoso</p>
                                                 </div>
                                             </label>
                                         </div>
                                         <div>
-                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                                <input type="radio" name="sub-tipo-termos" value="cmdp-a" class="mr-3 h-5 w-5 text-blue-600">
+                                            <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                                <input type="radio" name="sub-tipo-termos" value="cmdp-a" class="mr-3 h-5 w-5 text-menta-primary">
                                                 <div>
-                                                    <span class="font-medium">CMDCA (Conselho Municipal da Criança e do Adolescente)</span>
+                                                    <span class="font-medium">CMDCA (Conselho Municipal dos direitos das Crianças e do Adolescentes)</span>
                                                     <p class="text-sm text-gray-600 mt-1">Conselho Municipal dos Direitos da Criança e do Adolescente</p>
                                                 </div>
                                             </label>
@@ -316,10 +339,10 @@
                                 
                                 <!-- Outros Pagamentos Financeiros -->
                                 <div>
-                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-blue-50">
-                                        <input type="radio" name="tipo-pagamento" value="outros" class="mr-3 h-5 w-5 text-blue-600">
+                                    <label class="flex items-center cursor-pointer p-3 border border-gray-300 rounded-lg hover:bg-menta-light">
+                                        <input type="radio" name="tipo-pagamento" value="outros" class="mr-3 h-5 w-5 text-menta-primary">
                                         <div>
-                                            <span class="font-medium">Outros Pagamentos Financeiros</span>
+                                            <span class="font-medium">Pagamentos de Beneficios/ Fornecedores</span>
                                             <p class="text-sm text-gray-600 mt-1">Demais tipos de pagamentos financeiros</p>
                                         </div>
                                     </label>
@@ -329,15 +352,15 @@
                             <!-- Formulário Dinâmico Baseado na Seleção -->
                             <div id="formulario-dinamico-pagamentos" class="hidden">
                                 <!-- Cabeçalho Dinâmico -->
-                                <div class="bg-blue-100 p-4 rounded-lg mb-4">
-                                    <h4 id="titulo-formulario" class="font-bold text-blue-primary mb-2"></h4>
+                                <div class="bg-menta-light p-4 rounded-lg mb-4 border border-menta-suave">
+                                    <h4 id="titulo-formulario" class="font-bold text-menta-primary mb-2"></h4>
                                     <p id="descricao-formulario" class="text-gray-700"></p>
                                 </div>
                                 
                                 <!-- Tabela de Dados -->
                                 <div class="overflow-x-auto mb-6">
                                     <table class="min-w-full bg-white border border-gray-300">
-                                        <thead class="bg-blue-primary text-white">
+                                        <thead class="bg-menta-primary text-white">
                                             <tr>
                                                 <th class="py-3 px-4 text-left">Número de Ofício</th>
                                                 <th class="py-3 px-4 text-left">Descrição</th>
@@ -366,12 +389,12 @@
                                                     <input type="date" id="data-pagamento" class="w-full p-2 border border-gray-300 rounded">
                                                 </td>
                                                 <td class="py-3 px-4">
-                                                    <button class="btn-anexar p-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                                    <button class="btn-anexar p-2 bg-menta-primary text-white rounded hover-bg-menta">
                                                         <i class="fas fa-paperclip mr-1"></i>Anexar
                                                     </button>
                                                 </td>
                                                 <td class="py-3 px-4">
-                                                    <button class="btn-adicionar p-2 bg-green-500 text-white rounded hover:bg-green-600">
+                                                    <button class="btn-adicionar p-2 bg-teal-500 text-white rounded hover:bg-teal-600">
                                                         <i class="fas fa-plus"></i>
                                                     </button>
                                                 </td>
@@ -388,7 +411,7 @@
                                             <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Nome do servidor">
                                         </div>
                                         <div>
-                                            <label class="block text-gray-700 font-medium mb-2">Cpf:</label>
+                                            <label class="block text-gray-700 font-medium mb-2">CPF:</label>
                                             <input type="text" class="w-full p-3 border border-gray-300 rounded-lg" placeholder="Número do CPF">
                                         </div>
                                         <div>
@@ -432,7 +455,7 @@
                                 
                                 <!-- Botão Enviar -->
                                 <div class="flex justify-end">
-                                    <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                    <button class="btn-enviar bg-menta-primary text-white font-medium py-3 px-6 rounded-lg hover-bg-menta">
                                         <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
                                     </button>
                                 </div>
@@ -441,16 +464,16 @@
                         
                         <!-- Formulário para Contratos de Licitações -->
                         <div id="form-contratos-licitacoes" class="processo-form hidden">
-                            <div class="bg-blue-light p-4 rounded-lg mb-4">
-                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-file-contract mr-2"></i>Processo de Pagamento de Contratos de Licitações</h4>
+                            <div class="bg-menta-light p-4 rounded-lg mb-4 border border-menta-suave">
+                                <h4 class="font-bold text-menta-primary mb-2"><i class="fas fa-file-contract mr-2"></i>Processo de Pagamento de Contratos de Licitações</h4>
                                 <p class="text-gray-700">Preencha os dados do processo de pagamento de contratos de licitação.</p>
                             </div>
                             
                             <div class="overflow-x-auto mb-6">
                                 <table class="min-w-full bg-white border border-gray-300">
-                                    <thead class="bg-blue-primary text-white">
+                                    <thead class="bg-menta-primary text-white">
                                         <tr>
-                                            <th class="py-3 px-4 text-left">Número de Ofício</th>
+                                            <th class="py-3 px-4 text-left">Número de Contrato</th>
                                             <th class="py-3 px-4 text-left">Descrição</th>
                                             <th class="py-3 px-4 text-left">Quantidade/Valor</th>
                                             <th class="py-3 px-4 text-left">Detalhes</th>
@@ -476,7 +499,7 @@
                                                 <input type="date" class="w-full p-2 border border-gray-300 rounded">
                                             </td>
                                             <td class="py-3 px-4">
-                                                <button class="btn-anexar p-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+                                                <button class="btn-anexar p-2 bg-menta-primary text-white rounded hover-bg-menta">
                                                     <i class="fas fa-paperclip mr-1"></i>Anexar
                                                 </button>
                                             </td>
@@ -491,7 +514,7 @@
                             </div>
                             
                             <div class="flex justify-end">
-                                <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                <button class="btn-enviar bg-menta-primary text-white font-medium py-3 px-6 rounded-lg hover-bg-menta">
                                     <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
                                 </button>
                             </div>
@@ -499,8 +522,8 @@
                         
                         <!-- Formulário para Comunicação Interna -->
                         <div id="form-comunicacao-interna" class="processo-form hidden">
-                            <div class="bg-blue-light p-4 rounded-lg mb-4">
-                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-comments mr-2"></i>Comunicação Interna</h4>
+                            <div class="bg-menta-light p-4 rounded-lg mb-4 border border-menta-suave">
+                                <h4 class="font-bold text-menta-primary mb-2"><i class="fas fa-comments mr-2"></i>Comunicação Interna</h4>
                                 <p class="text-gray-700">Preencha os dados para comunicação interna.</p>
                             </div>
                             
@@ -550,7 +573,7 @@
                             </div>
                             
                             <div class="mb-4">
-                                <button class="btn-anexar p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                <button class="btn-anexar p-3 bg-menta-primary text-white rounded-lg hover-bg-menta">
                                     <i class="fas fa-paperclip mr-2"></i>Anexar Arquivos (PDF, Word, Excel, etc.)
                                 </button>
                             </div>
@@ -561,7 +584,7 @@
                             </div>
                             
                             <div class="flex justify-end">
-                                <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                <button class="btn-enviar bg-menta-primary text-white font-medium py-3 px-6 rounded-lg hover-bg-menta">
                                     <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
                                 </button>
                             </div>
@@ -569,8 +592,8 @@
                         
                         <!-- Formulário para Comunicação Externa -->
                         <div id="form-comunicacao-externa" class="processo-form hidden">
-                            <div class="bg-blue-light p-4 rounded-lg mb-4">
-                                <h4 class="font-bold text-blue-primary mb-2"><i class="fas fa-envelope-open-text mr-2"></i>Comunicação Externa</h4>
+                            <div class="bg-menta-light p-4 rounded-lg mb-4 border border-menta-suave">
+                                <h4 class="font-bold text-menta-primary mb-2"><i class="fas fa-envelope-open-text mr-2"></i>Comunicação Externa</h4>
                                 <p class="text-gray-700">Preencha os dados para comunicação externa.</p>
                             </div>
                             
@@ -614,7 +637,7 @@
                             </div>
                             
                             <div class="mb-4">
-                                <button class="btn-anexar p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                <button class="btn-anexar p-3 bg-menta-primary text-white rounded-lg hover-bg-menta">
                                     <i class="fas fa-paperclip mr-2"></i>Anexar Arquivos (PDF, Word, Excel, etc.)
                                 </button>
                             </div>
@@ -625,7 +648,7 @@
                             </div>
                             
                             <div class="flex justify-end">
-                                <button class="btn-enviar bg-blue-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-blue-800">
+                                <button class="btn-enviar bg-menta-primary text-white font-medium py-3 px-6 rounded-lg hover-bg-menta">
                                     <i class="fas fa-paper-plane mr-2"></i>Enviar Processo
                                 </button>
                             </div>
@@ -636,7 +659,7 @@
                 <!-- Página Tramitações -->
                 <div id="pagina-tramitacoes" class="conteudo-pagina hidden">
                     <div class="mb-6">
-                        <h3 class="text-xl font-bold text-blue-primary mb-4">Tramitações de Protocolos</h3>
+                        <h3 class="text-xl font-bold text-menta-primary mb-4">Tramitações de Protocolos</h3>
                         <p class="text-gray-600 mb-6">Pesquise, edite, exclua ou reencaminhe protocolos criados.</p>
                         
                         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
@@ -647,10 +670,10 @@
                                 </div>
                             </div>
                             <div class="flex space-x-2">
-                                <button class="p-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+                                <button class="p-3 bg-menta-primary text-white rounded-lg hover-bg-menta">
                                     <i class="fas fa-filter mr-1"></i>Filtrar
                                 </button>
-                                <button class="p-3 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                <button class="p-3 bg-teal-500 text-white rounded-lg hover:bg-teal-600">
                                     <i class="fas fa-redo-alt mr-1"></i>Atualizar
                                 </button>
                             </div>
@@ -662,9 +685,9 @@
                             <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="1" data-tipo="diarias-locais">
                                 <div class="flex justify-between items-start mb-3">
                                     <div>
-                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
-                                        <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Diárias Locais</span>
-                                        <h4 class="font-bold mt-2">OF-2023-105</h4>
+                                        <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-teal-100 text-teal-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Diárias Locais</span>
+                                        <h4 class="font-bold mt-2 text-menta-primary">OF-2023-105</h4>
                                         <p class="text-gray-600 text-sm">Pagamento de diárias locais - Servidor João Silva</p>
                                     </div>
                                     <div class="text-right">
@@ -679,7 +702,7 @@
                                         <i class="fas fa-user mr-1"></i>
                                         <span>João Silva</span>
                                     </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
+                                    <button class="text-menta-primary hover:text-menta-escuro">
                                         <i class="fas fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -689,9 +712,9 @@
                             <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="2" data-tipo="cmdp-i">
                                 <div class="flex justify-between items-start mb-3">
                                     <div>
-                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                         <span class="bg-purple-100 text-purple-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">CMDP-I</span>
-                                        <h4 class="font-bold mt-2">OF-2023-106</h4>
+                                        <h4 class="font-bold mt-2 text-menta-primary">OF-2023-106</h4>
                                         <p class="text-gray-600 text-sm">Termo de Fomento - Convênio Educação</p>
                                     </div>
                                     <div class="text-right">
@@ -706,7 +729,7 @@
                                         <i class="fas fa-user mr-1"></i>
                                         <span>Maria Santos</span>
                                     </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
+                                    <button class="text-menta-primary hover:text-menta-escuro">
                                         <i class="fas fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -716,9 +739,9 @@
                             <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="3" data-tipo="diarias-interestaduais">
                                 <div class="flex justify-between items-start mb-3">
                                     <div>
-                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                         <span class="bg-orange-100 text-orange-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Diárias Interestaduais</span>
-                                        <h4 class="font-bold mt-2">OF-2023-107</h4>
+                                        <h4 class="font-bold mt-2 text-menta-primary">OF-2023-107</h4>
                                         <p class="text-gray-600 text-sm">Deslocamento para congresso nacional</p>
                                     </div>
                                     <div class="text-right">
@@ -733,7 +756,7 @@
                                         <i class="fas fa-user mr-1"></i>
                                         <span>Carlos Oliveira</span>
                                     </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
+                                    <button class="text-menta-primary hover:text-menta-escuro">
                                         <i class="fas fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -743,9 +766,9 @@
                             <div class="bg-white rounded-lg shadow-md border border-gray-200 p-4 cursor-pointer protocolo-item" data-id="4" data-tipo="cmdp-a">
                                 <div class="flex justify-between items-start mb-3">
                                     <div>
-                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                        <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                         <span class="bg-pink-100 text-pink-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">CMDP-A</span>
-                                        <h4 class="font-bold mt-2">OF-2023-108</h4>
+                                        <h4 class="font-bold mt-2 text-menta-primary">OF-2023-108</h4>
                                         <p class="text-gray-600 text-sm">Termo administrativo - Projeto Social</p>
                                     </div>
                                     <div class="text-right">
@@ -760,7 +783,7 @@
                                         <i class="fas fa-user mr-1"></i>
                                         <span>Ana Costa</span>
                                     </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
+                                    <button class="text-menta-primary hover:text-menta-escuro">
                                         <i class="fas fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -771,8 +794,8 @@
                                 <div class="flex justify-between items-start mb-3">
                                     <div>
                                         <span class="bg-indigo-100 text-indigo-800 text-xs-sm font-medium px-2 py-1 rounded">Contratos/Licitação</span>
-                                        <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded ml-1">Contrato</span>
-                                        <h4 class="font-bold mt-2">LIC-2023-015</h4>
+                                        <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded ml-1">Contrato</span>
+                                        <h4 class="font-bold mt-2 text-menta-primary">LIC-2023-015</h4>
                                         <p class="text-gray-600 text-sm">Contrato de serviços de TI - Empresa XYZ</p>
                                     </div>
                                     <div class="text-right">
@@ -787,7 +810,7 @@
                                         <i class="fas fa-user mr-1"></i>
                                         <span>Roberto Lima</span>
                                     </div>
-                                    <button class="text-blue-600 hover:text-blue-800">
+                                    <button class="text-menta-primary hover:text-menta-escuro">
                                         <i class="fas fa-chevron-right"></i>
                                     </button>
                                 </div>
@@ -796,11 +819,11 @@
                         
                         <!-- Detalhes do Protocolo Selecionado -->
                         <div id="detalhes-protocolo" class="hidden">
-                            <div class="bg-white rounded-lg shadow-md p-6">
+                            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
                                 <!-- Cabeçalho com status -->
                                 <div class="flex justify-between items-start mb-6">
                                     <div>
-                                        <h4 id="protocolo-titulo" class="text-xl font-bold text-blue-primary">OF-2023-105 - Pagamento de Diárias Locais</h4>
+                                        <h4 id="protocolo-titulo" class="text-xl font-bold text-menta-primary">OF-2023-105 - Pagamento de Diárias Locais</h4>
                                         <p id="protocolo-descricao" class="text-gray-600">Pagamento de diárias locais - Servidor João Silva</p>
                                     </div>
                                     <div class="text-right">
@@ -836,7 +859,7 @@
                                     <button class="p-3 bg-red-500 text-white rounded-lg hover:bg-red-600">
                                         <i class="fas fa-trash-alt mr-2"></i>Excluir
                                     </button>
-                                    <button class="p-3 bg-blue-primary text-white rounded-lg hover:bg-blue-800">
+                                    <button class="p-3 bg-menta-primary text-white rounded-lg hover-bg-menta">
                                         <i class="fas fa-redo-alt mr-2"></i>Reencaminhar
                                     </button>
                                 </div>
@@ -848,28 +871,28 @@
                 <!-- Página Relatórios -->
                 <div id="pagina-relatorios" class="conteudo-pagina hidden">
                     <div class="mb-6">
-                        <h3 class="text-xl font-bold text-blue-primary mb-4">Relatórios do Sistema</h3>
+                        <h3 class="text-xl font-bold text-menta-primary mb-4">Relatórios do Sistema</h3>
                         <p class="text-gray-600 mb-6">Consulte os dados gerados pelo sistema de protocolos.</p>
                         
                         <!-- Indicadores -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                            <div class="bg-white rounded-lg shadow-md p-6">
-                                <h4 class="font-bold text-blue-primary mb-4">Situação da Tramitação</h4>
+                            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                                <h4 class="font-bold text-menta-primary mb-4">Situação da Tramitação</h4>
                                 <div class="space-y-4">
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">No Prazo</span>
-                                            <span class="font-bold">35</span>
+                                            <span class="font-bold text-menta-primary">35</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-green-500 h-2 rounded-full" style="width: 70%"></div>
+                                            <div class="bg-menta-primary h-2 rounded-full" style="width: 70%"></div>
                                         </div>
                                     </div>
                                     
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">Pendentes</span>
-                                            <span class="font-bold">18</span>
+                                            <span class="font-bold text-yellow-600">18</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
                                             <div class="bg-yellow-500 h-2 rounded-full" style="width: 36%"></div>
@@ -879,7 +902,7 @@
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">Atrasados</span>
-                                            <span class="font-bold">7</span>
+                                            <span class="font-bold text-red-600">7</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
                                             <div class="bg-red-500 h-2 rounded-full" style="width: 14%"></div>
@@ -888,33 +911,33 @@
                                 </div>
                             </div>
                             
-                            <div class="bg-white rounded-lg shadow-md p-6">
-                                <h4 class="font-bold text-blue-primary mb-4">Protocolos por Tipo de Pagamento</h4>
+                            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                                <h4 class="font-bold text-menta-primary mb-4">Protocolos por Tipo de Pagamento</h4>
                                 <div class="space-y-4">
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">Diárias Locais</span>
-                                            <span class="font-bold">25</span>
+                                            <span class="font-bold text-menta-primary">25</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-green-500 h-2 rounded-full" style="width: 25%"></div>
+                                            <div class="bg-menta-suave h-2 rounded-full" style="width: 25%"></div>
                                         </div>
                                     </div>
                                     
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">Diárias Interestaduais</span>
-                                            <span class="font-bold">12</span>
+                                            <span class="font-bold text-teal-600">12</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
-                                            <div class="bg-orange-500 h-2 rounded-full" style="width: 12%"></div>
+                                            <div class="bg-teal-500 h-2 rounded-full" style="width: 12%"></div>
                                         </div>
                                     </div>
                                     
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">CMDP-I</span>
-                                            <span class="font-bold">8</span>
+                                            <span class="font-bold text-purple-600">8</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
                                             <div class="bg-purple-500 h-2 rounded-full" style="width: 8%"></div>
@@ -924,7 +947,7 @@
                                     <div>
                                         <div class="flex justify-between mb-1">
                                             <span class="text-gray-700">CMDP-A</span>
-                                            <span class="font-bold">6</span>
+                                            <span class="font-bold text-pink-600">6</span>
                                         </div>
                                         <div class="w-full bg-gray-200 rounded-full h-2">
                                             <div class="bg-pink-500 h-2 rounded-full" style="width: 6%"></div>
@@ -933,34 +956,34 @@
                                 </div>
                             </div>
                             
-                            <div class="bg-white rounded-lg shadow-md p-6">
-                                <h4 class="font-bold text-blue-primary mb-4">Protocolos por Período</h4>
+                            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                                <h4 class="font-bold text-menta-primary mb-4">Protocolos por Período</h4>
                                 <div class="space-y-4">
                                     <div>
                                         <div class="flex justify-between items-center">
                                             <span class="text-gray-700">Hoje</span>
-                                            <span class="font-bold">8</span>
+                                            <span class="font-bold text-menta-primary">8</span>
                                         </div>
                                     </div>
                                     
                                     <div>
                                         <div class="flex justify-between items-center">
                                             <span class="text-gray-700">Esta Semana</span>
-                                            <span class="font-bold">42</span>
+                                            <span class="font-bold text-menta-primary">42</span>
                                         </div>
                                     </div>
                                     
                                     <div>
                                         <div class="flex justify-between items-center">
                                             <span class="text-gray-700">Este Mês</span>
-                                            <span class="font-bold">127</span>
+                                            <span class="font-bold text-menta-primary">127</span>
                                         </div>
                                     </div>
                                     
                                     <div>
                                         <div class="flex justify-between items-center">
                                             <span class="text-gray-700">Este Ano</span>
-                                            <span class="font-bold">580</span>
+                                            <span class="font-bold text-menta-primary">580</span>
                                         </div>
                                     </div>
                                 </div>
@@ -968,14 +991,14 @@
                         </div>
                         
                         <!-- Tabela de Relatórios -->
-                        <div class="bg-white rounded-lg shadow-md p-6">
+                        <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
                             <div class="flex justify-between items-center mb-6">
-                                <h4 class="font-bold text-blue-primary">Lista de Protocolos</h4>
+                                <h4 class="font-bold text-menta-primary">Lista de Protocolos</h4>
                                 <div class="flex space-x-2">
-                                    <button class="p-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200">
+                                    <button class="p-2 bg-menta-light text-menta-primary rounded-lg hover:bg-menta-suave">
                                         <i class="fas fa-download mr-1"></i>Exportar
                                     </button>
-                                    <button class="p-2 bg-blue-primary text-white rounded-lg hover:bg-blue-800">
+                                    <button class="p-2 bg-menta-primary text-white rounded-lg hover-bg-menta">
                                         <i class="fas fa-print mr-1"></i>Imprimir
                                     </button>
                                 </div>
@@ -983,7 +1006,7 @@
                             
                             <div class="overflow-x-auto">
                                 <table class="min-w-full bg-white border border-gray-300">
-                                    <thead class="bg-blue-primary text-white">
+                                    <thead class="bg-menta-primary text-white">
                                         <tr>
                                             <th class="py-3 px-4 text-left">Protocolo</th>
                                             <th class="py-3 px-4 text-left">Tipo Principal</th>
@@ -998,10 +1021,10 @@
                                         <tr class="border-b border-gray-200 hover:bg-gray-50">
                                             <td class="py-3 px-4">OF-2023-105</td>
                                             <td class="py-3 px-4">
-                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                                <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                             </td>
                                             <td class="py-3 px-4">
-                                                <span class="bg-green-100 text-green-800 text-xs-sm font-medium px-2 py-1 rounded">Diárias Locais</span>
+                                                <span class="bg-teal-100 text-teal-800 text-xs-sm font-medium px-2 py-1 rounded">Diárias Locais</span>
                                             </td>
                                             <td class="py-3 px-4">Pagamento de diárias locais - Servidor João Silva</td>
                                             <td class="py-3 px-4">20/03/2023</td>
@@ -1014,7 +1037,7 @@
                                         <tr class="border-b border-gray-200 hover:bg-gray-50">
                                             <td class="py-3 px-4">OF-2023-106</td>
                                             <td class="py-3 px-4">
-                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                                <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                             </td>
                                             <td class="py-3 px-4">
                                                 <span class="bg-purple-100 text-purple-800 text-xs-sm font-medium px-2 py-1 rounded">CMDP-I</span>
@@ -1030,7 +1053,7 @@
                                         <tr class="border-b border-gray-200 hover:bg-gray-50">
                                             <td class="py-3 px-4">OF-2023-107</td>
                                             <td class="py-3 px-4">
-                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                                <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                             </td>
                                             <td class="py-3 px-4">
                                                 <span class="bg-orange-100 text-orange-800 text-xs-sm font-medium px-2 py-1 rounded">Diárias Interestaduais</span>
@@ -1046,7 +1069,7 @@
                                         <tr class="border-b border-gray-200 hover:bg-gray-50">
                                             <td class="py-3 px-4">OF-2023-108</td>
                                             <td class="py-3 px-4">
-                                                <span class="bg-blue-100 text-blue-800 text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
+                                                <span class="bg-menta-light text-menta-primary text-xs-sm font-medium px-2 py-1 rounded">Pagamento Financeiro</span>
                                             </td>
                                             <td class="py-3 px-4">
                                                 <span class="bg-pink-100 text-pink-800 text-xs-sm font-medium px-2 py-1 rounded">CMDP-A</span>
@@ -1070,7 +1093,7 @@
                                     <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">
                                         <i class="fas fa-chevron-left"></i>
                                     </button>
-                                    <button class="p-2 border border-gray-300 rounded-lg bg-blue-50 text-blue-700">1</button>
+                                    <button class="p-2 border border-gray-300 rounded-lg bg-menta-light text-menta-primary">1</button>
                                     <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">2</button>
                                     <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">3</button>
                                     <button class="p-2 border border-gray-300 rounded-lg hover:bg-gray-100">...</button>
@@ -1237,7 +1260,7 @@
                     
                     html += `
                         <div class="timeline-item ${isActive ? 'active' : ''} text-center mb-4 md:mb-0">
-                            <div class="w-12 h-12 rounded-full ${isActive ? 'bg-blue-primary' : 'bg-gray-300'} flex items-center justify-center mx-auto mb-2">
+                            <div class="w-12 h-12 rounded-full ${isActive ? 'bg-menta-primary' : 'bg-gray-300'} flex items-center justify-center mx-auto mb-2">
                                 <i class="fas ${passo.icon} ${isActive ? 'text-white' : 'text-gray-700'}"></i>
                             </div>
                             <p class="font-medium timeline-step-text">${passo.setor}</p>
@@ -1271,13 +1294,13 @@
                 
                 // Remove a classe ativa de todos os itens do menu
                 document.querySelectorAll('.menu-item').forEach(menuItem => {
-                    menuItem.classList.remove('bg-blue-800');
-                    menuItem.classList.add('hover:bg-blue-800');
+                    menuItem.classList.remove('bg-menta-escuro');
+                    menuItem.classList.add('hover:bg-menta-escuro');
                 });
                 
                 // Adiciona a classe ativa ao item clicado
-                this.classList.add('bg-blue-800');
-                this.classList.remove('hover:bg-blue-800');
+                this.classList.add('bg-menta-escuro');
+                this.classList.remove('hover:bg-menta-escuro');
                 
                 // Oculta todas as páginas
                 document.querySelectorAll('.conteudo-pagina').forEach(pagina => {
@@ -1487,7 +1510,7 @@
             
             // Gerar histórico
             const historicoHTML = protocolo.historico.map(item => `
-                <div class="border-l-4 border-blue-500 pl-4 py-2">
+                <div class="border-l-4 border-menta-primary pl-4 py-2">
                     <p class="font-medium">${item.acao}</p>
                     <p class="text-sm text-gray-600">Por: ${item.usuario} • Em: ${item.data}</p>
                     <p class="text-gray-700 mt-1">${item.descricao}</p>
@@ -1497,7 +1520,7 @@
             document.getElementById('historico-container').innerHTML = historicoHTML;
         }
         
-        // Configuração do gráfico
+        // Configuração do gráfico com cores verde menta
         const ctx = document.getElementById('grafico-fluxos').getContext('2d');
         const graficoFluxos = new Chart(ctx, {
             type: 'bar',
@@ -1507,29 +1530,29 @@
                     {
                         label: 'Pagamentos Financeiros',
                         data: [12, 19, 8, 15, 12, 5, 9],
-                        backgroundColor: '#336699',
-                        borderColor: '#2a5780',
+                        backgroundColor: '#3eb489', // MENTA PRINCIPAL
+                        borderColor: '#2d8b65',
                         borderWidth: 1
                     },
                     {
                         label: 'Contratos de Licitação',
                         data: [5, 8, 6, 10, 7, 3, 4],
-                        backgroundColor: '#9c27b0',
-                        borderColor: '#7b1fa2',
+                        backgroundColor: '#5cd6b4', // MENTA SUAVE
+                        borderColor: '#4ac5a2',
                         borderWidth: 1
                     },
                     {
                         label: 'Comunicação Interna',
                         data: [8, 12, 10, 14, 11, 6, 8],
-                        backgroundColor: '#4caf50',
-                        borderColor: '#388e3c',
+                        backgroundColor: '#81e6c9', // MENTA CLARO
+                        borderColor: '#70d5b8',
                         borderWidth: 1
                     },
                     {
                         label: 'Comunicação Externa',
                         data: [6, 9, 7, 11, 8, 4, 6],
-                        backgroundColor: '#ff9800',
-                        borderColor: '#f57c00',
+                        backgroundColor: '#a5f1de', // MENTA MUITO CLARO
+                        borderColor: '#94e0cd',
                         borderWidth: 1
                     }
                 ]
@@ -1543,18 +1566,27 @@
                         title: {
                             display: true,
                             text: 'Quantidade de Protocolos'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
                         }
                     },
                     x: {
                         title: {
                             display: true,
                             text: 'Dias da Semana'
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
                         }
                     }
                 },
                 plugins: {
                     legend: {
                         position: 'top',
+                        labels: {
+                            color: '#424242'
+                        }
                     },
                     title: {
                         display: false
@@ -1580,5 +1612,5 @@
         // Inicialização: Página inicial ativa
         document.getElementById('menu-inicio').click();
     </script>
-</body>
-</html>
+
+</body></html>
